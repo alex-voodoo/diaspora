@@ -5,10 +5,31 @@ Messaging helpers
 import logging
 
 import telegram
-from telegram import Update, Message
+from telegram import Message, Update
+from telegram.constants import ChatType
 from telegram.ext import ContextTypes
 
+from common import i18n
+from common.settings import settings
+
 logger = logging.getLogger(__name__)
+
+
+async def talking_private(update: Update, context: ContextTypes.DEFAULT_TYPE, reply_to_message: bool = True) -> bool:
+    """Helper for handlers that require private conversation
+
+    Most features of the bot should not be accessed from the main chat, instead users should talk to the bot directly
+    via private conversation.  This function checks if the update came from the private conversation, and if that is not
+    the case, sends a self-destructing reply that suggests talking private.  The caller can simply return if this
+    returned false.
+    """
+
+    if not update.effective_chat or update.effective_chat.type != ChatType.PRIVATE:
+        if reply_to_message:
+            await self_destructing_reply(update, context, i18n.trans(update.effective_message.from_user).gettext(
+                "MESSAGE_MC_LET_US_TALK_PRIVATE"), settings.DELETE_MESSAGE_TIMEOUT, False)
+        return False
+    return True
 
 
 async def safe_delete_message(context: ContextTypes.DEFAULT_TYPE, message_id: int, chat_id: int) -> None:

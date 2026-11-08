@@ -14,13 +14,12 @@ from openai import AsyncOpenAI, OpenAI
 from telegram import InlineKeyboardButton, Update
 from telegram.ext import Application, CallbackQueryHandler, ConversationHandler, ContextTypes, filters, MessageHandler
 
-from common import db, i18n
-from common.admin import get_main_keyboard, register_buttons, save_file_with_backup
+from common import db, i18n, admin
+from common.admin import get_main_keyboard, save_file_with_backup
 from common.bot import reply, send
 from common.checks import is_admin
 from common.messaging_helpers import delete_message, safe_delete_message
 from common.settings import settings
-
 
 KEYWORDS_FILENAME = "antispam_keywords.txt"
 KEYWORDS_FILE_PATH = settings.data_dir / KEYWORDS_FILENAME
@@ -36,6 +35,8 @@ logger = logging.getLogger(__name__)
 
 keywords = None
 openai_model = None
+
+_feature_menu_query = ""
 
 
 def detect_keywords(text: str) -> bool:
@@ -106,6 +107,7 @@ def detect_openai(text: str) -> float:
     prediction = openai_model.predict_proba(embedding)
 
     return prediction[0][1]
+
 
 async def detect_prompt(text: str) -> bool:
     """Detect spam using an LLM prompt (reasoning model)
@@ -343,13 +345,29 @@ async def handle_received_openai(update: Update, context: ContextTypes.DEFAULT_T
     return ConversationHandler.END
 
 
+def _get_admin() -> admin.FeatureAdmin:
+    trans = i18n.default()
+    buttons = []
+    if 'keywords' in settings.ANTISPAM_ENABLED:
+        buttons.append((InlineKeyboardButton(trans.gettext("ANTISPAM_BUTTON_DOWNLOAD_ANTISPAM_KEYWORDS"),
+                                             callback_data=ADMIN_DOWNLOAD_KEYWORDS),
+                        InlineKeyboardButton(trans.gettext("ANTISPAM_BUTTON_UPLOAD_ANTISPAM_KEYWORDS"),
+                                             callback_data=ADMIN_UPLOAD_KEYWORDS)), )
+    if 'openai' in settings.ANTISPAM_ENABLED or 'prompt' in settings.ANTISPAM_ENABLED:
+        buttons.append((InlineKeyboardButton(trans.gettext("ANTISPAM_BUTTON_DOWNLOAD_SPAM"),
+                                             callback_data=ADMIN_DOWNLOAD_SPAM),), )
+    if 'openai' in settings.ANTISPAM_ENABLED:
+        buttons.append((InlineKeyboardButton(trans.gettext("ANTISPAM_BUTTON_UPLOAD_ANTISPAM_OPENAI"),
+                                             callback_data=ADMIN_UPLOAD_OPENAI),), )
+
+    return admin.FeatureAdmin(trans.gettext("ANTISPAM_FEATURE_TITLE"), tuple(buttons))
+
+
 def init(application: Application, group):
     """Prepare the feature as defined in the configuration"""
 
     if not settings.ANTISPAM_ENABLED:
         return
-
-    trans = i18n.default()
 
     # Register admin handlers
     if 'keywords' in settings.ANTISPAM_ENABLED:
@@ -360,16 +378,8 @@ def init(application: Application, group):
 
         application.add_handler(CallbackQueryHandler(handle_query_admin, pattern=ADMIN_DOWNLOAD_KEYWORDS))
 
-        register_buttons(((InlineKeyboardButton(trans.gettext("ANTISPAM_BUTTON_DOWNLOAD_ANTISPAM_KEYWORDS"),
-                                                callback_data=ADMIN_DOWNLOAD_KEYWORDS),
-                           InlineKeyboardButton(trans.gettext("ANTISPAM_BUTTON_UPLOAD_ANTISPAM_KEYWORDS"),
-                                                callback_data=ADMIN_UPLOAD_KEYWORDS)),))
-
     if 'openai' in settings.ANTISPAM_ENABLED or 'prompt' in settings.ANTISPAM_ENABLED:
         application.add_handler(CallbackQueryHandler(handle_query_admin, pattern=ADMIN_DOWNLOAD_SPAM))
-
-        register_buttons(((InlineKeyboardButton(trans.gettext("ANTISPAM_BUTTON_DOWNLOAD_SPAM"),
-                                                callback_data=ADMIN_DOWNLOAD_SPAM),),))
 
     if 'openai' in settings.ANTISPAM_ENABLED:
         application.add_handler(
@@ -377,10 +387,11 @@ def init(application: Application, group):
                                 states={ADMIN_UPLOADING_OPENAI: [
                                     MessageHandler(filters.ATTACHMENT, handle_received_openai)]}, fallbacks=[]))
 
-        register_buttons(((InlineKeyboardButton(trans.gettext("ANTISPAM_BUTTON_UPLOAD_ANTISPAM_OPENAI"),
-                                                callback_data=ADMIN_UPLOAD_OPENAI),),))
-
     application.add_handler(MessageHandler(filters.TEXT & (~ filters.COMMAND), detect_spam), group=group)
+
+    # Register the feature admin and the glossary file handler
+    global _feature_menu_query
+    _feature_menu_query = admin.register_feature_admin_handler(_get_admin)
 
 
 def post_init(_application: Application, _group: int):

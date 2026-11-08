@@ -4,52 +4,47 @@ Glossary
 
 import csv
 import datetime
-import io
 import logging
 import re
 import unicodedata
 from collections import deque
 
-from telegram import InlineKeyboardButton, Update
+from telegram import Update
 from telegram.constants import ReactionEmoji
-from telegram.ext import Application, CallbackQueryHandler, ContextTypes, ConversationHandler, filters, MessageHandler
+from telegram.ext import Application, ContextTypes, filters, MessageHandler
 
-from common import i18n, settings
-from common.admin import register_buttons, save_file_with_backup
+from common import admin, i18n, settings
 from common.bot import reply
-from common.checks import is_admin
 from common.log import LogTime
 from common.messaging_helpers import self_destructing_reaction, self_destructing_reply
 from common.settings import settings
 
-TERMS_FILENAME = "glossary_terms.csv"
-TERMS_FILE_PATH = settings.data_dir / TERMS_FILENAME
-
-# Admin keyboard commands
-ADMIN_DOWNLOAD_TERMS, ADMIN_UPLOAD_TERMS = "glossary-download-terms", "glossary-upload-terms"
-ADMIN_UPLOADING_TERMS = 1
+_FILENAME = "glossary_terms.csv"
+_FILE_PATH = settings.data_dir / _FILENAME
 
 # Glossary data.  List of dictionary items with the following fields:
 # - regex: regular expression that should capture the trigger in a message in any form, including misspellings
 # - standard: trigger in "native" language in its "best" form (properly transliterated, no typos or other errors)
 # - original: word in its original ("foreign") language
 # - explanation: meaning of the term in the default language
-glossary_data = None
+_glossary_data = None
 
 # Triggers found recently.  Deque of dictionaries that have two fields: trigger is a glossary term that was found and
 # timestamp is a moment when that happened.
-recent_triggers: deque
+_recent_triggers: deque
 
 # Commands given to the bot via mentioning it.
-mention_commands: dict
+_mention_commands: dict
 
 # Keys in dictionaries used in the above data structures.
 TRIGGER, REGEX, STANDARD, STANDARD_STRIPPED, ORIGINAL, EXPLANATION, TIMESTAMP = (
     "trigger", "regex", "standard", "standard-stripped", "original", "explanation", "timestamp")
 COMMAND_EXPLAIN, COMMAND_WHATISIT = "explain", "whatisit"
 
+_feature_menu_query = ""
+_glossary_file_handler = None
 
-def damerau_levenshtein_distance(one: str, two: str) -> int:
+def _damerau_levenshtein_distance(one: str, two: str) -> int:
     """Calculate the Damerau-Levenshtein distance between two strings
 
     Source: https://github.com/TheAlgorithms/Python/blob/master/strings/damerau_levenshtein_distance.py (reformatted)
@@ -81,18 +76,18 @@ def damerau_levenshtein_distance(one: str, two: str) -> int:
     return dp_matrix[-1][-1]
 
 
-def maybe_load_glossary_data():
+def _maybe_load_glossary():
     """Loads glossary if it is not yet loaded"""
 
-    global glossary_data
-    if glossary_data is not None:
+    global _glossary_data
+    if _glossary_data is not None:
         return
 
     def strip_diacritics(term: str) -> str:
         return ''.join(c for c in unicodedata.normalize('NFD', term) if unicodedata.category(c) != 'Mn')
 
-    glossary_data = []
-    with open(TERMS_FILE_PATH, encoding="utf-8-sig") as f:
+    _glossary_data = []
+    with open(_FILE_PATH, encoding="utf-8-sig") as f:
         reader = csv.reader(f, delimiter=";")
         for row in reader:
             try:
@@ -100,47 +95,24 @@ def maybe_load_glossary_data():
             except Exception as e:
                 logging.warning(e)
                 continue
-            glossary_data.append(
+            _glossary_data.append(
                 {REGEX: re.compile("\\b{}\\b".format(regex.strip()), re.IGNORECASE), STANDARD: standard.strip(),
                  ORIGINAL: original.strip(), EXPLANATION: explanation.strip(),
                  STANDARD_STRIPPED: strip_diacritics(standard.strip())})
-    logging.info("Loaded {} triggers for the glossary".format(len(glossary_data)))
+    logging.info("Loaded {} triggers for the glossary".format(len(_glossary_data)))
 
 
-def get_file() -> io.BytesIO:
-    """Return contents of the actual glossary terms file"""
-
-    with open(TERMS_FILE_PATH, "rb") as inp:
-        data = io.BytesIO(inp.read())
-        return data
-
-
-def set_file(data: io.BytesIO) -> bool:
-    """Reset the glossary terms file with new contents"""
-
-    data.seek(0)
-    with open(TERMS_FILE_PATH, "wb") as out_file:
-        out_file.write(data.read())
-
-    global glossary_data
-
-    # The new data will be loaded on the next call to `process_normal_message()`.
-    glossary_data = None
-
-    return True
-
-
-def forget_old_triggers() -> None:
+def _forget_old_triggers() -> None:
     """Remove recent triggers that are not recent enough"""
 
-    global recent_triggers
+    global _recent_triggers
 
     oldest_timestamp = datetime.datetime.now() - datetime.timedelta(seconds=settings.GLOSSARY_MAX_TRIGGER_AGE)
-    while recent_triggers and recent_triggers[0][TIMESTAMP] < oldest_timestamp:
-        recent_triggers.pop()
+    while _recent_triggers and _recent_triggers[0][TIMESTAMP] < oldest_timestamp:
+        _recent_triggers.pop()
 
 
-def format_explanations(terms: list) -> list:
+def _format_explanations(terms: list) -> list:
     """Returns a list of strings that contain explanations for each trigger in `keys`"""
 
     result = []
@@ -154,20 +126,20 @@ def format_explanations(terms: list) -> list:
     return result
 
 
-async def process_normal_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+async def _process_normal_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Search triggers in an incoming message, and react appropriately"""
 
-    global glossary_data, recent_triggers
+    global _glossary_data, _recent_triggers
 
     if not update.message:
         logging.info("Skipping an update that does not have a message.")
         return
 
-    maybe_load_glossary_data()
+    _maybe_load_glossary()
 
     with LogTime("Trigger lookup"):
         filtered = []
-        for term in glossary_data:
+        for term in _glossary_data:
             try:
                 if term[REGEX].search(update.effective_message.text) is not None:
                     filtered.append(term)
@@ -176,16 +148,16 @@ async def process_normal_message(update: Update, context: ContextTypes.DEFAULT_T
     if not filtered:
         return
 
-    forget_old_triggers()
+    _forget_old_triggers()
 
     now = datetime.datetime.now()
     for trigger in filtered:
-        recent_triggers.append({TIMESTAMP: now, TRIGGER: trigger})
+        _recent_triggers.append({TIMESTAMP: now, TRIGGER: trigger})
 
     if settings.GLOSSARY_REPLY_TO_TRIGGER and len(filtered) >= settings.GLOSSARY_REPLY_TO_MIN_TRIGGER_COUNT:
         trans = i18n.default()
 
-        text = [trans.gettext("GLOSSARY_TRIGGERED_EXPLANATION_HEADER")] + format_explanations(filtered)
+        text = [trans.gettext("GLOSSARY_TRIGGERED_EXPLANATION_HEADER")] + _format_explanations(filtered)
         await self_destructing_reply(update, context, "\n".join(text), settings.GLOSSARY_REPLY_TO_TRIGGER_TIMEOUT,
                                      False)
 
@@ -193,7 +165,7 @@ async def process_normal_message(update: Update, context: ContextTypes.DEFAULT_T
         await self_destructing_reaction(update, context, [ReactionEmoji.EYES], settings.GLOSSARY_MAX_TRIGGER_AGE)
 
 
-async def maybe_process_command_explain(update: Update, _context: ContextTypes.DEFAULT_TYPE) -> bool:
+async def _maybe_process_command_explain(update: Update, _context: ContextTypes.DEFAULT_TYPE) -> bool:
     """Try to find the "explain" command in the message, and handle it if found
 
     Tries to find one of command terms that mean "explain the current context", and if found, renders the explanation
@@ -202,30 +174,30 @@ async def maybe_process_command_explain(update: Update, _context: ContextTypes.D
     Returns whether the command term was found.
     """
 
-    global mention_commands
+    global _mention_commands
 
-    if mention_commands[COMMAND_EXPLAIN].search(update.effective_message.text) is None:
+    if _mention_commands[COMMAND_EXPLAIN].search(update.effective_message.text) is None:
         return False
 
-    global recent_triggers
+    global _recent_triggers
 
-    forget_old_triggers()
+    _forget_old_triggers()
 
     trans = i18n.default()
 
-    if not recent_triggers:
+    if not _recent_triggers:
         await reply(update, trans.gettext("GLOSSARY_EMPTY_CONTEXT"))
         return True
 
-    text = [trans.gettext("GLOSSARY_EXPLANATION_HEADER")] + format_explanations(
-        [t for t in glossary_data if t[STANDARD] in sorted(list(set(t[TRIGGER][STANDARD] for t in recent_triggers)))])
+    text = [trans.gettext("GLOSSARY_EXPLANATION_HEADER")] + _format_explanations(
+        [t for t in _glossary_data if t[STANDARD] in sorted(list(set(t[TRIGGER][STANDARD] for t in _recent_triggers)))])
     await reply(update, "\n".join(text))
 
-    recent_triggers = deque()
+    _recent_triggers = deque()
     return True
 
 
-async def maybe_process_command_whatisit(update: Update, _context: ContextTypes.DEFAULT_TYPE) -> bool:
+async def _maybe_process_command_whatisit(update: Update, _context: ContextTypes.DEFAULT_TYPE) -> bool:
     """Try to find the "what is ..." command in the message, and handle it if found
 
     Tries to find a pattern that means "what is <word>", and if found, tries to find that term and respond with an
@@ -236,37 +208,37 @@ async def maybe_process_command_whatisit(update: Update, _context: ContextTypes.
 
     trans = i18n.default()
 
-    match = mention_commands[COMMAND_WHATISIT].search(update.effective_message.text)
+    match = _mention_commands[COMMAND_WHATISIT].search(update.effective_message.text)
     if match is None:
         return False
 
     word = match.group("term")
 
-    for term in glossary_data:
+    for term in _glossary_data:
         if term[STANDARD_STRIPPED] == word:
-            await reply(update, format_explanations([term])[0])
+            await reply(update, _format_explanations([term])[0])
             return True
 
     possible_terms = []
-    for term in glossary_data:
+    for term in _glossary_data:
         if abs(len(word) - len(term[STANDARD_STRIPPED])) > 2:
             continue
-        if damerau_levenshtein_distance(word, term[STANDARD_STRIPPED]) <= 2:
+        if _damerau_levenshtein_distance(word, term[STANDARD_STRIPPED]) <= 2:
             possible_terms.append(term)
 
     if possible_terms:
         if len(possible_terms) > 1:
-            text = [trans.gettext("GLOSSARY_WHATISIT_FUZZY_MATCH")] + format_explanations(possible_terms)
+            text = [trans.gettext("GLOSSARY_WHATISIT_FUZZY_MATCH")] + _format_explanations(possible_terms)
             await reply(update, "\n".join(text))
         else:
-            await reply(update, format_explanations(possible_terms)[0])
+            await reply(update, _format_explanations(possible_terms)[0])
         return True
 
     await reply(update, trans.gettext("GLOSSARY_I_DO_NOT_KNOW"))
     return True
 
 
-async def process_bot_mention(update: Update, context: ContextTypes.DEFAULT_TYPE):
+async def _process_bot_mention(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """React to mention
 
     The update text must start with the handle of the bot, otherwise it is ignored.  This is to handle commands like
@@ -280,13 +252,13 @@ async def process_bot_mention(update: Update, context: ContextTypes.DEFAULT_TYPE
     if not update.effective_message.text.startswith(context.bot.name):
         return
 
-    maybe_load_glossary_data()
+    _maybe_load_glossary()
 
     trans = i18n.default()
 
     # TODO find a way to register multiple mention commands from different features in the single handler in the core,
     # so that the only handler there would pick the mention and then dispatch it to the actual handlers.
-    for handler in (maybe_process_command_explain, maybe_process_command_whatisit):
+    for handler in (_maybe_process_command_explain, _maybe_process_command_whatisit):
         if await handler(update, context):
             return
 
@@ -296,39 +268,13 @@ async def process_bot_mention(update: Update, context: ContextTypes.DEFAULT_TYPE
         await reply(update, trans.gettext("GLOSSARY_UNKNOWN_COMMAND"))
 
 
-async def handle_query_admin(update: Update, _context: ContextTypes.DEFAULT_TYPE) -> [None, int]:
-    query = update.callback_query
-    user = query.from_user
-
-    if not is_admin(user):
-        logging.error("User {username} is not listed as administrator!".format(username=user.username))
-        return
-
-    await query.answer()
-
-    trans = i18n.trans(user)
-
-    if query.data == ADMIN_DOWNLOAD_TERMS:
-        await user.send_document(get_file(), filename=TERMS_FILENAME, reply_markup=None)
-    elif query.data == ADMIN_UPLOAD_TERMS:
-        await reply(update, trans.gettext("GLOSSARY_MESSAGE_DM_ADMIN_REQUEST_TERMS"))
-
-        return ADMIN_UPLOADING_TERMS
+def _get_admin() -> admin.FeatureAdmin:
+    return admin.FeatureAdmin(i18n.default().gettext("GLOSSARY_FEATURE_TITLE"), _glossary_file_handler.get_buttons())
 
 
-# noinspection PyUnusedLocal
-async def handle_received_terms_file(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-    trans = i18n.trans(update.effective_user)
-
-    if await save_file_with_backup(update, TERMS_FILE_PATH, "text/csv"):
-        global glossary_data
-
-        # The new data will be loaded on the next call to `process_normal_message()`.
-        glossary_data = None
-
-        await reply(update, trans.gettext("GLOSSARY_MESSAGE_DM_ADMIN_TERMS_UPDATED"))
-
-    return ConversationHandler.END
+def _on_glossary_file_uploaded() -> None:
+    global _glossary_data
+    _glossary_data = None
 
 
 def init(application: Application, group):
@@ -337,31 +283,27 @@ def init(application: Application, group):
     if not settings.GLOSSARY_ENABLED:
         return
 
-    global recent_triggers
+    global _recent_triggers
 
-    recent_triggers = deque()
+    _recent_triggers = deque()
 
     trans = i18n.default()
 
     # Prepare regular expressions for the mention commands
-    global mention_commands
+    global _mention_commands
 
-    mention_commands = {
+    _mention_commands = {
         COMMAND_EXPLAIN: re.compile("\\b{}\\b".format(trans.gettext("GLOSSARY_COMMAND_EXPLAIN")), re.IGNORECASE),
         COMMAND_WHATISIT: re.compile("\\b{}\\b".format(trans.gettext("GLOSSARY_COMMAND_WHATISIT")), re.IGNORECASE)}
 
-    # Register admin handlers
-    application.add_handler(
-        ConversationHandler(entry_points=[CallbackQueryHandler(handle_query_admin, pattern=ADMIN_UPLOAD_TERMS)],
-                            states={ADMIN_UPLOADING_TERMS: [
-                                MessageHandler(filters.ATTACHMENT, handle_received_terms_file)]}, fallbacks=[]),
-        group=group)
-    application.add_handler(CallbackQueryHandler(handle_query_admin, pattern=ADMIN_DOWNLOAD_TERMS), group=group)
+    # Register the feature admin and the glossary file handler
+    global _feature_menu_query
+    _feature_menu_query = admin.register_feature_admin_handler(_get_admin)
 
-    register_buttons(((InlineKeyboardButton(trans.gettext("GLOSSARY_BUTTON_DOWNLOAD_TERMS"),
-                                            callback_data=ADMIN_DOWNLOAD_TERMS),
-                       InlineKeyboardButton(trans.gettext("GLOSSARY_BUTTON_UPLOAD_TERMS"),
-                                            callback_data=ADMIN_UPLOAD_TERMS)),))
+    global _glossary_file_handler
+    _glossary_file_handler = admin.FeatureAdminFileHandler(_FILENAME, "text/csv", _feature_menu_query, "glossary")
+    _glossary_file_handler.register_handlers(application, group)
+    _glossary_file_handler.set_on_file_uploaded(_on_glossary_file_uploaded)
 
 
 def post_init(application: Application, group):
@@ -373,5 +315,5 @@ def post_init(application: Application, group):
     # The bot name is not yet known when init() is called, but the handler for mentions must be added before the handler
     # for all other messages, which is why we have to add handlers in post-init, when the bot is already created and
     # knows its own name.
-    application.add_handler(MessageHandler(filters.Mention(application.bot.name), process_bot_mention), group=group)
-    application.add_handler(MessageHandler(filters.TEXT & (~ filters.COMMAND), process_normal_message), group=group)
+    application.add_handler(MessageHandler(filters.Mention(application.bot.name), _process_bot_mention), group=group)
+    application.add_handler(MessageHandler(filters.TEXT & (~ filters.COMMAND), _process_normal_message), group=group)

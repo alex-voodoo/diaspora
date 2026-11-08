@@ -11,8 +11,8 @@ import jsonschema
 from telegram import InlineKeyboardButton, Update
 from telegram.ext import Application, CallbackQueryHandler, ContextTypes, ConversationHandler, filters, MessageHandler
 
-from common import i18n
-from common.admin import get_main_keyboard, register_buttons, has_attachment
+from common import i18n, admin
+from common.admin import get_main_keyboard, has_attachment
 from common.bot import reply
 from common.checks import is_admin
 from . import state
@@ -20,6 +20,8 @@ from . import state
 _ADMIN_EXPORT_COMPLAINT_REASONS, _ADMIN_IMPORT_COMPLAINT_REASONS = (
     "moderation-admin-export-complaint-reasons", "moderation-admin-import-complaint-reasons")
 _ADMIN_UPLOADING_COMPLAINT_REASONS = 1
+
+_feature_menu_query = ""
 
 
 async def _handle_query(update: Update, _context: ContextTypes.DEFAULT_TYPE) -> None | int:
@@ -79,6 +81,15 @@ async def _handle_received_complaint_reasons(update: Update, _context: ContextTy
     return ConversationHandler.END
 
 
+def _get_admin() -> admin.FeatureAdmin:
+    trans = i18n.default()
+    return admin.FeatureAdmin(trans.gettext("MODERATION_FEATURE_TITLE"),
+                              ((InlineKeyboardButton(trans.gettext("MODERATION_ADMIN_BUTTON_EXPORT_COMPLAINT_REASONS"),
+                                                     callback_data=_ADMIN_EXPORT_COMPLAINT_REASONS),
+                                InlineKeyboardButton(trans.gettext("MODERATION_ADMIN_BUTTON_IMPORT_COMPLAINT_REASONS"),
+                                                     callback_data=_ADMIN_IMPORT_COMPLAINT_REASONS)),)
+                              )
+
 def register_handlers(application: Application, group: int):
     application.add_handler(CallbackQueryHandler(_handle_query, pattern=_ADMIN_EXPORT_COMPLAINT_REASONS), group=group)
     application.add_handler(
@@ -87,8 +98,6 @@ def register_handlers(application: Application, group: int):
                                 MessageHandler(filters.ATTACHMENT, _handle_received_complaint_reasons)]},
                             fallbacks=[]), group=group)
 
-    trans = i18n.default()
-    register_buttons(((InlineKeyboardButton(trans.gettext("MODERATION_ADMIN_BUTTON_EXPORT_COMPLAINT_REASONS"),
-                                            callback_data=_ADMIN_EXPORT_COMPLAINT_REASONS),
-                       InlineKeyboardButton(trans.gettext("MODERATION_ADMIN_BUTTON_IMPORT_COMPLAINT_REASONS"),
-                                            callback_data=_ADMIN_IMPORT_COMPLAINT_REASONS)),))
+    # Register the feature admin and the glossary file handler
+    global _feature_menu_query
+    _feature_menu_query = admin.register_feature_admin_handler(_get_admin)

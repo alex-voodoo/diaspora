@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  beta\n"
 "Report-Msgid-Bugs-To: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
-"POT-Creation-Date: 2026-10-31 16:07+0100\n"
+"POT-Creation-Date: 2026-11-08 20:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
 "Language: en\n"
@@ -20,11 +20,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: bot.py:56
-msgid "MESSAGE_MC_LET_US_TALK_PRIVATE"
-msgstr "Let's talk private!"
-
-#: bot.py:71
+#: bot.py:54
 msgid "MESSAGE_MC_GREETING_M {user_first_name} {bot_first_name}"
 msgstr ""
 "Welcome, {user_first_name}!\n"
@@ -35,7 +31,7 @@ msgstr ""
 "\n"
 "<em>I will delete this message in five minutes.</em>"
 
-#: bot.py:73
+#: bot.py:56
 msgid "MESSAGE_MC_GREETING_F {user_first_name} {bot_first_name}"
 msgstr ""
 "Welcome, {user_first_name}!\n"
@@ -46,11 +42,11 @@ msgstr ""
 "\n"
 "<em>I will delete this message in five minutes.</em>"
 
-#: bot.py:104
+#: bot.py:87
 msgid "MESSAGE_MC_SPEAK_DEFAULT_LANGUAGE"
 msgstr "❗ Please follow the rules of this group and write in English, so that every other member would understand you."
 
-#: bot.py:116
+#: bot.py:99
 msgid "MESSAGE_MC_HELP"
 msgstr ""
 "I keep records of users who would like to offer something to others, and provide that information to everyone in this chat.\n"
@@ -59,7 +55,7 @@ msgstr ""
 "\n"
 "<em>Soon I will delete this message to keep this chat clean.</em>"
 
-#: bot.py:122
+#: bot.py:105
 msgid "MESSAGE_DM_HELP"
 msgstr ""
 "I keep records of users of the chat who would like to offer something to others, and provide that information to everyone in the chat.\n"
@@ -68,15 +64,11 @@ msgstr ""
 "\n"
 "Use the buttons below to see the records, to add yourself or update your data, and to remove your record (of course if you have one)."
 
-#: bot.py:137
+#: bot.py:120
 msgid "MESSAGE_ADMIN_MAIN_CHAT_ID {title} {id}"
 msgstr "The ID of the \"{title}\" group is {id}"
 
-#: bot.py:173
-msgid "MESSAGE_DM_ADMIN {since} {uptime}"
-msgstr "Online since {since} ({uptime})."
-
-#: bot.py:201
+#: bot.py:167
 msgid "ERROR_REPORT_BODY {error_uuid} {traceback} {update} {chat_data} {user_data}"
 msgstr ""
 "Error UUID {error_uuid}\n"
@@ -95,153 +87,193 @@ msgstr ""
 "\n"
 "context.user_data = {user_data}"
 
-#: bot.py:208
+#: bot.py:174
 msgid "ERROR_REPORT_CAPTION {error_uuid}"
 msgstr "Report for error <code>{error_uuid}</code>"
 
-#: bot.py:220
+#: bot.py:186
 msgid "MESSAGE_DM_INTERNAL_ERROR {error_uuid}"
 msgstr "Something went wrong (in me). The error is registered with code <code>{error_uuid}</code>. I will notify my administrator."
 
-#: bot.py:235
+#: bot.py:203
 msgid "COMMAND_DESCRIPTION_START"
 msgstr "Main menu"
 
-#: bot.py:236
-msgid "COMMAND_DESCRIPTION_ADMIN"
-msgstr "Administrator's menu"
-
-#: bot.py:244
+#: bot.py:211
 msgid "MESSAGE_ADMIN_HELLO_ON_STARTUP"
 msgstr "I am online."
 
+#: common/admin.py:50
+msgid "GENERIC_BUTTON_DOWNLOAD"
+msgstr "📤 Download"
+
+#: common/admin.py:51
+msgid "GENERIC_BUTTON_UPLOAD"
+msgstr "📥 Upload"
+
+#: common/admin.py:52 common/admin.py:155 features/macros.py:109
+#: features/macros.py:194
+msgid "GENERIC_BUTTON_CANCEL"
+msgstr "❌ Cancel"
+
+#: common/admin.py:54
+msgid "GENERIC_MESSAGE_FILE_SENT"
+msgstr "File sent."
+
+#: common/admin.py:55
+msgid "GENERIC_MESSAGE_AWAITING_FILE"
+msgstr "Awaiting file."
+
 #: common/admin.py:56
+msgid "GENERIC_MESSAGE_FILE_UPLOAD_ACCEPTED"
+msgstr "Uploaded file accepted."
+
+#: common/admin.py:57
+msgid "GENERIC_MESSAGE_FILE_UPLOAD_CANCELLED"
+msgstr "Upload cancelled."
+
+#: common/admin.py:168 common/admin.py:294
+msgid "GENERIC_BUTTON_BACK"
+msgstr "⬅ Back"
+
+#: common/admin.py:185
 msgid "ADMIN_MESSAGE_DM_EXPECTED_REGULAR_FILE"
 msgstr "Please send a regular file."
 
-#: common/admin.py:61
+#: common/admin.py:190
 msgid "ADMIN_MESSAGE_DM_UNEXPECTED_FILE_TYPE {expected} {actual}"
 msgstr "Wrong file type! Expected <code>{expected}</code> but got <code>{actual}</code> instead."
 
-#: common/admin.py:95
+#: common/admin.py:224
 msgid "ADMIN_MESSAGE_DM_VALIDATION_FAILED {message}"
 msgstr ""
 "This file cannot be used.\n"
 "{message}"
 
-#: common/admin.py:118
+#: common/admin.py:247
 msgid "ADMIN_MESSAGE_DM_OS_ERROR_WHILE_SAVING {error}"
 msgstr ""
 "Something terrible happened:\n"
 "{error}"
 
-#: features/antispam.py:272
+#: common/admin.py:275 common/admin.py:301
+msgid "MESSAGE_DM_ADMIN {since} {uptime}"
+msgstr ""
+"Online since {since} ({uptime}).\n"
+"\n"
+"Select a section."
+
+#: common/admin.py:283
+msgid "MESSAGE_DM_ADMIN_CANCELLED"
+msgstr "Cancelled."
+
+#: common/admin.py:330
+msgid "COMMAND_DESCRIPTION_ADMIN"
+msgstr "Administrator's menu"
+
+#: common/messaging_helpers.py:29
+msgid "MESSAGE_MC_LET_US_TALK_PRIVATE"
+msgstr "Let's talk private!"
+
+#: features/antispam.py:274
 msgid "ANTISPAM_MESSAGE_MC_SPAM_DETECTED_M {username}"
 msgstr "⛔️ I have deleted a message sent by {username} because it looked like spam. If you think that it was a mistake, talk to administrators."
 
-#: features/antispam.py:274
+#: features/antispam.py:276
 msgid "ANTISPAM_MESSAGE_MC_SPAM_DETECTED_F {username}"
 msgstr "⛔️ I have deleted a message sent by {username} because it looked like spam. If you think that it was a mistake, talk to administrators."
 
-#: features/antispam.py:300
+#: features/antispam.py:302
 msgid "ANTISPAM_MESSAGE_DM_ADMIN_REQUEST_KEYWORDS"
 msgstr "Awaiting a text file."
 
-#: features/antispam.py:304
+#: features/antispam.py:306
 msgid "ANTISPAM_MESSAGE_DM_ADMIN_REQUEST_OPENAI"
 msgstr "Awaiting a .joblib file."
 
-#: features/antispam.py:318
+#: features/antispam.py:320
 msgid "ANTISPAM_MESSAGE_DM_ADMIN_KEYWORDS_UPDATED"
 msgstr "Accepted."
 
-#: features/antispam.py:339
+#: features/antispam.py:341
 msgid "ANTISPAM_MESSAGE_DM_ADMIN_OPENAI_UPDATED"
 msgstr "Accepted."
 
-#: features/antispam.py:341
+#: features/antispam.py:343
 msgid "ANTISPAM_MESSAGE_DM_ADMIN_OPENAI_CANNOT_USE"
 msgstr "Could not load the new model. I will use the old one."
 
-#: features/antispam.py:363
+#: features/antispam.py:352
 msgid "ANTISPAM_BUTTON_DOWNLOAD_ANTISPAM_KEYWORDS"
 msgstr "Download spam keywords"
 
-#: features/antispam.py:365
+#: features/antispam.py:354
 msgid "ANTISPAM_BUTTON_UPLOAD_ANTISPAM_KEYWORDS"
 msgstr "Upload spam keywords"
 
-#: features/antispam.py:371
+#: features/antispam.py:357
 msgid "ANTISPAM_BUTTON_DOWNLOAD_SPAM"
 msgstr "Download spam"
 
-#: features/antispam.py:380
+#: features/antispam.py:360
 msgid "ANTISPAM_BUTTON_UPLOAD_ANTISPAM_OPENAI"
 msgstr "Upload the OpenAI model"
 
-#: features/glossary.py:152
+#: features/antispam.py:363
+msgid "ANTISPAM_FEATURE_TITLE"
+msgstr "Antispam"
+
+#: features/glossary.py:124
 msgid "GLOSSARY_EXTERNAL_URL_NOTE {url}"
 msgstr "These and other words can be found in our <a href='{url}'>glossary</a>."
 
-#: features/glossary.py:188
+#: features/glossary.py:160
 msgid "GLOSSARY_TRIGGERED_EXPLANATION_HEADER"
 msgstr "This message contains several words that may appear unclear to the participants, especially those who joined this group lately. Here they are:"
 
-#: features/glossary.py:217
+#: features/glossary.py:189
 msgid "GLOSSARY_EMPTY_CONTEXT"
 msgstr "In the recent conversation I did not notice any words that would require explanation."
 
-#: features/glossary.py:220
+#: features/glossary.py:192
 msgid "GLOSSARY_EXPLANATION_HEADER"
 msgstr "Word in the recent conversation that may require explanation:"
 
-#: features/glossary.py:259
+#: features/glossary.py:231
 msgid "GLOSSARY_WHATISIT_FUZZY_MATCH"
 msgstr "This word is not in my list, but here are some similar ones."
 
-#: features/glossary.py:265
+#: features/glossary.py:237
 msgid "GLOSSARY_I_DO_NOT_KNOW"
 msgstr "I don't know!"
 
-#: features/glossary.py:294
+#: features/glossary.py:266
 msgid "GLOSSARY_UNKNOWN_COMMAND {url}"
 msgstr ""
 "I can <b>explain</b> words in the recent discussion that could appear unclear to people. All words can be found in the <a href='{url}'>dictionary</a>.\n"
 "\n"
 "Also you can ask me <b>what does something mean</b>, and I will give the explanation if I have it."
 
-#: features/glossary.py:296
+#: features/glossary.py:268
 msgid "GLOSSARY_UNKNOWN_COMMAND"
 msgstr ""
 "I can <b>explain</b> words in the recent discussion that could appear unclear to people.\n"
 "\n"
 "Also you can ask me <b>what does something mean</b>, and I will give the explanation if I have it."
 
-#: features/glossary.py:314
-msgid "GLOSSARY_MESSAGE_DM_ADMIN_REQUEST_TERMS"
-msgstr "Awaiting a CSV file."
+#: features/glossary.py:272
+msgid "GLOSSARY_FEATURE_TITLE"
+msgstr "Glossary"
 
-#: features/glossary.py:329
-msgid "GLOSSARY_MESSAGE_DM_ADMIN_TERMS_UPDATED"
-msgstr "Accepted."
-
-#: features/glossary.py:350
+#: features/glossary.py:296
 msgid "GLOSSARY_COMMAND_EXPLAIN"
 msgstr "(decipher|explain|translate|help)"
 
-#: features/glossary.py:351
+#: features/glossary.py:297
 msgid "GLOSSARY_COMMAND_WHATISIT"
 msgstr "what is (?P<term>\\w+)"
 
-#: features/glossary.py:361
-msgid "GLOSSARY_BUTTON_DOWNLOAD_TERMS"
-msgstr "Download glossary"
-
-#: features/glossary.py:363
-msgid "GLOSSARY_BUTTON_UPLOAD_TERMS"
-msgstr "Upload glossary"
-
-#: features/macros.py:92
+#: features/macros.py:89
 msgid "MACROS_FILE_TEMPLATE"
 msgstr ""
 "This file defines macros.\n"
@@ -256,86 +288,74 @@ msgstr ""
 "\n"
 "Hello everyone! I help people in this group. Talk to me in private to see what I can do, and also check out <a href=\"https://github.com/alex-voodoo/diaspora\">my source code</a>, it is open and free!"
 
-#: features/macros.py:119 features/macros.py:243
-msgid "GENERIC_BUTTON_CANCEL"
-msgstr "❌ Cancel"
-
 #: features/macros.py:136
-msgid "MACROS_MESSAGE_DM_ADMIN_FILE_UPDATED"
-msgstr "Accepted."
-
-#: features/macros.py:159
-msgid "MACROS_MESSAGE_DM_ADMIN_REQUEST_FILE"
-msgstr "Awaiting a text file."
-
-#: features/macros.py:185
 msgid "MACROS_MESSAGE_DM_ADMIN_NO_MACROS_DEFINED"
 msgstr "No macros defined."
 
-#: features/macros.py:188
+#: features/macros.py:139
 msgid "MACROS_MESSAGE_DM_ADMIN_WAIT"
 msgstr "Please wait a little…"
 
-#: features/macros.py:191 features/macros.py:213
+#: features/macros.py:142 features/macros.py:164
 msgid "MACROS_MESSAGE_DM_ADMIN_SELECT_MACRO"
 msgstr "Select a macro."
 
-#: features/macros.py:202
+#: features/macros.py:153
 msgid "MACROS_MESSAGE_DM_ADMIN_CANCELLED"
 msgstr "Cancelled."
 
-#: features/macros.py:234
+#: features/macros.py:185
 msgid "MACROS_MESSAGE_DM_ADMIN_INDEX_ERROR"
 msgstr "Macro not found. Probably another administrator changed the set or macros."
 
-#: features/macros.py:240
+#: features/macros.py:191
 msgid "MACROS_MESSAGE_DM_ADMIN_MACRO_PREVIEW {body} {caption}"
 msgstr ""
 "You are about to send a macro \"{caption}\":\n"
 "\n"
 "{body}"
 
-#: features/macros.py:245
+#: features/macros.py:196
 msgid "GENERIC_BUTTON_OK"
 msgstr "✅ OK"
 
-#: features/macros.py:252
+#: features/macros.py:203
 msgid "MACROS_MESSAGE_DM_ADMIN_MACRO_SENT {caption}"
 msgstr "Sent a macro: \"{caption}\"."
 
-#: features/macros.py:287
-msgid "MACROS_BUTTON_DOWNLOAD"
-msgstr "Download macros"
+#: features/macros.py:214
+msgid "MACROS_FEATURE_TITLE"
+msgstr "Macros"
 
-#: features/macros.py:288
-msgid "MACROS_BUTTON_UPLOAD"
-msgstr "Upload macros"
-
-#: features/macros.py:305
-msgid "MACRO_COMMAND_DESCRIPTION"
+#: features/macros.py:255
+msgid "MACROS_MACRO_COMMAND_DESCRIPTION"
 msgstr "Send a macro (a standard message)"
 
-#: features/moderation/admin.py:42
+#: features/moderation/admin.py:44
 msgid "MODERATION_MESSAGE_DM_ADMIN_REQUEST_COMPLAINT_REASONS"
 msgstr "Awaiting a JSON file."
 
-#: features/moderation/admin.py:71
+#: features/moderation/admin.py:73
 msgid "MODERATION_MESSAGE_DM_ADMIN_COMPLAINT_REASONS_IMPORTED"
 msgstr "Accepted."
 
-#: features/moderation/admin.py:74
+#: features/moderation/admin.py:76
 msgid "MODERATION_MESSAGE_DM_ADMIN_INVALID_JSON"
 msgstr "File format error."
 
-#: features/moderation/admin.py:77 features/services/admin.py:79
+#: features/moderation/admin.py:79 features/services/admin.py:81
 msgid "ADMIN_MESSAGE_DM_INTERNAL_ERROR"
 msgstr "An internal error occurred. See details in the log."
 
-#: features/moderation/admin.py:91
+#: features/moderation/admin.py:86
+msgid "MODERATION_FEATURE_TITLE"
+msgstr "Moderation"
+
+#: features/moderation/admin.py:87
 msgid "MODERATION_ADMIN_BUTTON_EXPORT_COMPLAINT_REASONS"
 msgstr "Export complaint reasons"
 
-#: features/moderation/admin.py:93
+#: features/moderation/admin.py:89
 msgid "MODERATION_ADMIN_BUTTON_IMPORT_COMPLAINT_REASONS"
 msgstr "Import complaint reasons"
 
@@ -435,53 +455,57 @@ msgstr "Several members complained at this message. Administrators will kick you
 msgid "MODERATION_REASON_CANCEL"
 msgstr "⨂ Cancel"
 
-#: features/services/admin.py:44
+#: features/services/admin.py:46
 msgid "SERVICES_MESSAGE_DM_ADMIN_REQUEST_DB"
 msgstr "Awaiting a JSON file."
 
-#: features/services/admin.py:73
+#: features/services/admin.py:75
 msgid "SERVICES_MESSAGE_DM_ADMIN_DB_IMPORTED"
 msgstr "Accepted."
 
-#: features/services/admin.py:76
+#: features/services/admin.py:78
 msgid "SERVICES_MESSAGE_DM_ADMIN_INVALID_JSON"
 msgstr "File format error."
 
-#: features/services/admin.py:90
+#: features/services/admin.py:92
 msgid "SERVICES_VIEW_COUNT_S {count}"
 msgid_plural "SERVICES_VIEW_COUNT_P {count}"
 msgstr[0] "{count} view"
 msgstr[1] "{count} views"
 
-#: features/services/admin.py:94
+#: features/services/admin.py:96
 msgid "SERVICES_VIEWER_COUNT_S {count}"
 msgid_plural "SERVICES_VIEWER_COUNT_P {count}"
 msgstr[0] "{count} user"
 msgstr[1] "{count} users"
 
-#: features/services/admin.py:105
+#: features/services/admin.py:107
 msgid "ADMIN_MESSAGE_DM_STATS_EMPTY"
 msgstr "No stats so far."
 
-#: features/services/admin.py:109
+#: features/services/admin.py:111
 msgid "SERVICES_MESSAGE_DM_ADMIN_STATS_HEADER_S {days} {from_date}"
 msgid_plural "SERVICES_MESSAGE_DM_ADMIN_STATS_HEADER_P {days} {from_date}"
 msgstr[0] "<b>Views of service categories for the last {days} day (from {from_date})</b>"
 msgstr[1] "<b>Views of service categories for the last {days} days (from {from_date})</b>"
 
-#: features/services/admin.py:124
+#: features/services/admin.py:126
 msgid "SERVICES_MESSAGE_DM_ADMIN_STATS_FOOTER_ADMINISTRATORS_EXCLUDED"
 msgstr "Administrators' activity is excluded from these statistics."
 
-#: features/services/admin.py:138
+#: features/services/admin.py:133
+msgid "SERVICES_FEATURE_TITLE"
+msgstr "Services"
+
+#: features/services/admin.py:134
 msgid "SERVICES_ADMIN_BUTTON_EXPORT_DB"
 msgstr "Download services"
 
-#: features/services/admin.py:140
+#: features/services/admin.py:136
 msgid "SERVICES_ADMIN_BUTTON_IMPORT_DB"
 msgstr "Upload services"
 
-#: features/services/admin.py:142
+#: features/services/admin.py:138
 msgid "SERVICES_ADMIN_BUTTON_STATS"
 msgstr "Services' statistics"
 
@@ -775,4 +799,3 @@ msgstr[1] ""
 #: features/services/state.py:376
 msgid "SERVICES_CATEGORY_LIST_TITLE"
 msgstr "List of categories"
-

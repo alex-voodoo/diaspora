@@ -15,7 +15,7 @@ import httpx
 import telegram
 from langdetect import detect, lang_detect_exception
 from telegram import BotCommand, LinkPreviewOptions, MenuButtonCommands, Update
-from telegram.constants import ParseMode, ChatType
+from telegram.constants import ParseMode
 from telegram.ext import Application, CommandHandler, ContextTypes, Defaults, filters, MessageHandler
 
 from common.bot import reply, send
@@ -30,33 +30,16 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 
 from common import admin, db, i18n
 from common.checks import is_admin, is_member_of_chat
-from common.messaging_helpers import safe_delete_message, self_destructing_reply
+from common.messaging_helpers import safe_delete_message, self_destructing_reply, talking_private
 from common.settings import settings
 from features import antispam, glossary, macros, moderation, services
 
 # Groups for handlers
 _GROUP_ANTISPAM, _GROUP_SERVICES, _GROUP_LANGUAGE_MODERATION, _GROUP_GLOSSARY, _GROUP_MACROS, _GROUP_MODERATION, _GROUP_GREETING = range(7)
 # Commands, sequences, and responses
-COMMAND_START, COMMAND_HELP, COMMAND_ADMIN = ("start", "help", "admin")
+COMMAND_START, COMMAND_HELP = ("start", "help")
 
 message_languages: deque
-
-
-async def talking_private(update: Update, context: ContextTypes.DEFAULT_TYPE, reply_to_message: bool = True) -> bool:
-    """Helper for handlers that require private conversation
-
-    Most features of the bot should not be accessed from the main chat, instead users should talk to the bot directly
-    via private conversation.  This function checks if the update came from the private conversation, and if that is not
-    the case, sends a self-destructing reply that suggests talking private.  The caller can simply return if this
-    returned false.
-    """
-
-    if not update.effective_chat or update.effective_chat.type != ChatType.PRIVATE:
-        if reply_to_message:
-            await self_destructing_reply(update, context, i18n.trans(update.effective_message.from_user).gettext(
-                "MESSAGE_MC_LET_US_TALK_PRIVATE"), settings.DELETE_MESSAGE_TIMEOUT, False)
-        return False
-    return True
 
 
 async def greet_new_member(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -157,23 +140,6 @@ async def handle_command_start(update: Update, context: ContextTypes.DEFAULT_TYP
     await services.show_main_status(update, context)
 
 
-async def handle_command_admin(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """Show the admin menu"""
-
-    message = update.effective_message
-    user = message.from_user
-
-    if not is_admin(user):
-        logging.info("User {username} tried to invoke the admin UI".format(username=user.username))
-        return
-
-    if not await talking_private(update, context):
-        await safe_delete_message(context, message.id, message.chat.id)
-
-    await send(context, user.id, text=i18n.trans(user).gettext("MESSAGE_DM_ADMIN {since} {uptime}").format(
-        since=settings.start_timestamp, uptime=settings.uptime), reply_markup=admin.get_main_keyboard())
-
-
 async def handle_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Log the error and send a Telegram message to notify the developer"""
 
@@ -227,13 +193,14 @@ async def post_init(application: Application) -> None:
 
     trans = i18n.default()
 
+    admin.post_init()
+
     services.post_init(application, _GROUP_SERVICES)
     antispam.post_init(application, _GROUP_ANTISPAM)
     glossary.post_init(application, _GROUP_GLOSSARY)
     macros.post_init(application, _GROUP_MACROS)
 
-    commands = [BotCommand(command=COMMAND_START, description=trans.gettext("COMMAND_DESCRIPTION_START")),
-                BotCommand(command=COMMAND_ADMIN, description=trans.gettext("COMMAND_DESCRIPTION_ADMIN"))]
+    commands = [BotCommand(command=COMMAND_START, description=trans.gettext("COMMAND_DESCRIPTION_START"))]
     commands += admin.feature_commands
     await bot.set_my_commands(commands)
 
@@ -264,10 +231,10 @@ def main() -> None:
 
     application.add_handler(CommandHandler(COMMAND_START, handle_command_start))
     application.add_handler(CommandHandler(COMMAND_HELP, handle_command_help))
-    application.add_handler(CommandHandler(COMMAND_ADMIN, handle_command_admin))
+
+    admin.init(application)
 
     antispam.init(application, _GROUP_ANTISPAM)
-
     services.init(application, _GROUP_SERVICES)
 
     if settings.LANGUAGE_MODERATION_ENABLED:

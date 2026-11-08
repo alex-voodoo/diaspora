@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  beta\n"
 "Report-Msgid-Bugs-To: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
-"POT-Creation-Date: 2026-10-31 16:07+0100\n"
+"POT-Creation-Date: 2026-11-08 20:58+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
 "Language: ru\n"
@@ -20,11 +20,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.16.0\n"
 
-#: bot.py:56
-msgid "MESSAGE_MC_LET_US_TALK_PRIVATE"
-msgstr "Напишите мне личное сообщение"
-
-#: bot.py:71
+#: bot.py:54
 msgid "MESSAGE_MC_GREETING_M {user_first_name} {bot_first_name}"
 msgstr ""
 "Добро пожаловать, {user_first_name}!\n"
@@ -35,7 +31,7 @@ msgstr ""
 "\n"
 "<em>Я удалю это сообщение через пять минут.</em>"
 
-#: bot.py:73
+#: bot.py:56
 msgid "MESSAGE_MC_GREETING_F {user_first_name} {bot_first_name}"
 msgstr ""
 "Добро пожаловать, {user_first_name}!\n"
@@ -46,11 +42,11 @@ msgstr ""
 "\n"
 "<em>Я удалю это сообщение через пять минут.</em>"
 
-#: bot.py:104
+#: bot.py:87
 msgid "MESSAGE_MC_SPEAK_DEFAULT_LANGUAGE"
 msgstr "❗ Пожалуйста, следуйте правилам группы и пишите по-русски, чтобы вас понимали все участники."
 
-#: bot.py:116
+#: bot.py:99
 msgid "MESSAGE_MC_HELP"
 msgstr ""
 "Я записываю пользователей, которые предлагают услуги, и показываю их список всем участникам чата.\n"
@@ -59,7 +55,7 @@ msgstr ""
 "\n"
 "<em>Я скоро удалю это сообщение, чтобы не засорять чат.</em>"
 
-#: bot.py:122
+#: bot.py:105
 msgid "MESSAGE_DM_HELP"
 msgstr ""
 "Я записываю пользователей, которые предлагают услуги, и показываю их список всем участникам чата.\n"
@@ -68,15 +64,11 @@ msgstr ""
 "\n"
 "С помощью кнопок ниже можно посмотреть список контактов, добавиться в него, изменить или удалить свою запись."
 
-#: bot.py:137
+#: bot.py:120
 msgid "MESSAGE_ADMIN_MAIN_CHAT_ID {title} {id}"
 msgstr "ID группы «{title}»: {id}"
 
-#: bot.py:173
-msgid "MESSAGE_DM_ADMIN {since} {uptime}"
-msgstr "На связи с {since} ({uptime})"
-
-#: bot.py:201
+#: bot.py:167
 msgid "ERROR_REPORT_BODY {error_uuid} {traceback} {update} {chat_data} {user_data}"
 msgstr ""
 "UUID ошибки {error_uuid}\n"
@@ -95,155 +87,195 @@ msgstr ""
 "\n"
 "context.user_data = {user_data}"
 
-#: bot.py:208
+#: bot.py:174
 msgid "ERROR_REPORT_CAPTION {error_uuid}"
 msgstr "Отчёт об ошибке <code>{error_uuid}</code>"
 
-#: bot.py:220
+#: bot.py:186
 msgid "MESSAGE_DM_INTERNAL_ERROR {error_uuid}"
 msgstr "Что-то сломалось (во мне). Ошибка зарегистрирована с кодом <code>{error_uuid}</code>. Я сообщу моему администратору."
 
-#: bot.py:235
+#: bot.py:203
 msgid "COMMAND_DESCRIPTION_START"
 msgstr "Главное меню"
 
-#: bot.py:236
-msgid "COMMAND_DESCRIPTION_ADMIN"
-msgstr "Меню администратора"
-
-#: bot.py:244
+#: bot.py:211
 msgid "MESSAGE_ADMIN_HELLO_ON_STARTUP"
 msgstr "Я на связи."
 
+#: common/admin.py:50
+msgid "GENERIC_BUTTON_DOWNLOAD"
+msgstr "📤 Экспортировать"
+
+#: common/admin.py:51
+msgid "GENERIC_BUTTON_UPLOAD"
+msgstr "📥 Импортировать"
+
+#: common/admin.py:52 common/admin.py:155 features/macros.py:109
+#: features/macros.py:194
+msgid "GENERIC_BUTTON_CANCEL"
+msgstr "❌ Отмена"
+
+#: common/admin.py:54
+msgid "GENERIC_MESSAGE_FILE_SENT"
+msgstr "Файл отправлен."
+
+#: common/admin.py:55
+msgid "GENERIC_MESSAGE_AWAITING_FILE"
+msgstr "Ожидаю файл."
+
 #: common/admin.py:56
+msgid "GENERIC_MESSAGE_FILE_UPLOAD_ACCEPTED"
+msgstr "Загруженный файл принят."
+
+#: common/admin.py:57
+msgid "GENERIC_MESSAGE_FILE_UPLOAD_CANCELLED"
+msgstr "Загрузка отменена."
+
+#: common/admin.py:168 common/admin.py:294
+msgid "GENERIC_BUTTON_BACK"
+msgstr "⬅️ Назад"
+
+#: common/admin.py:185
 msgid "ADMIN_MESSAGE_DM_EXPECTED_REGULAR_FILE"
 msgstr "Пожалуйста, пришлите обычный файл."
 
-#: common/admin.py:61
+#: common/admin.py:190
 msgid "ADMIN_MESSAGE_DM_UNEXPECTED_FILE_TYPE {expected} {actual}"
 msgstr "Не тот вид файла! Нужен <code>{expected}</code>, а вы прислали <code>{actual}</code>."
 
-#: common/admin.py:95
+#: common/admin.py:224
 msgid "ADMIN_MESSAGE_DM_VALIDATION_FAILED {message}"
 msgstr ""
 "Этот файл не подходит.\n"
 "{message}"
 
-#: common/admin.py:118
+#: common/admin.py:247
 msgid "ADMIN_MESSAGE_DM_OS_ERROR_WHILE_SAVING {error}"
 msgstr ""
 "Случилось страшное:\n"
 "{error}"
 
-#: features/antispam.py:272
+#: common/admin.py:275 common/admin.py:301
+msgid "MESSAGE_DM_ADMIN {since} {uptime}"
+msgstr ""
+"На связи с {since} ({uptime}).\n"
+"\n"
+"Выберите раздел."
+
+#: common/admin.py:283
+msgid "MESSAGE_DM_ADMIN_CANCELLED"
+msgstr "Отменено."
+
+#: common/admin.py:330
+msgid "COMMAND_DESCRIPTION_ADMIN"
+msgstr "Меню администратора"
+
+#: common/messaging_helpers.py:29
+msgid "MESSAGE_MC_LET_US_TALK_PRIVATE"
+msgstr "Напишите мне личное сообщение"
+
+#: features/antispam.py:274
 msgid "ANTISPAM_MESSAGE_MC_SPAM_DETECTED_M {username}"
 msgstr "⛔️ Я удалил сообщение пользователя {username}, похожее на спам. Если я ошибся, напишите администраторам."
 
-#: features/antispam.py:274
+#: features/antispam.py:276
 msgid "ANTISPAM_MESSAGE_MC_SPAM_DETECTED_F {username}"
 msgstr "⛔️ Я удалила сообщение пользователя {username}, похожее на спам. Если я ошиблась, напишите администраторам."
 
-#: features/antispam.py:300
+#: features/antispam.py:302
 msgid "ANTISPAM_MESSAGE_DM_ADMIN_REQUEST_KEYWORDS"
 msgstr "Ожидаю текстовый файл с ключевыми словами."
 
-#: features/antispam.py:304
+#: features/antispam.py:306
 msgid "ANTISPAM_MESSAGE_DM_ADMIN_REQUEST_OPENAI"
 msgstr "Ожидаю файл .joblib, содержащий модель OpenAI."
 
-#: features/antispam.py:318
+#: features/antispam.py:320
 msgid "ANTISPAM_MESSAGE_DM_ADMIN_KEYWORDS_UPDATED"
 msgstr "Принято."
 
-#: features/antispam.py:339
+#: features/antispam.py:341
 msgid "ANTISPAM_MESSAGE_DM_ADMIN_OPENAI_UPDATED"
 msgstr "Принято."
 
-#: features/antispam.py:341
+#: features/antispam.py:343
 msgid "ANTISPAM_MESSAGE_DM_ADMIN_OPENAI_CANNOT_USE"
 msgstr "Не удалось загрузить новую модель."
 
-#: features/antispam.py:363
+#: features/antispam.py:352
 msgid "ANTISPAM_BUTTON_DOWNLOAD_ANTISPAM_KEYWORDS"
 msgstr "Выгрузить стоп-слова"
 
-#: features/antispam.py:365
+#: features/antispam.py:354
 msgid "ANTISPAM_BUTTON_UPLOAD_ANTISPAM_KEYWORDS"
 msgstr "Загрузить стоп-слова"
 
-#: features/antispam.py:371
+#: features/antispam.py:357
 msgid "ANTISPAM_BUTTON_DOWNLOAD_SPAM"
 msgstr "Выгрузить спам"
 
-#: features/antispam.py:380
+#: features/antispam.py:360
 msgid "ANTISPAM_BUTTON_UPLOAD_ANTISPAM_OPENAI"
 msgstr "Загрузить модель OpenAI"
 
-#: features/glossary.py:152
+#: features/antispam.py:363
+msgid "ANTISPAM_FEATURE_TITLE"
+msgstr "Антиспам"
+
+#: features/glossary.py:124
 msgid "GLOSSARY_EXTERNAL_URL_NOTE {url}"
 msgstr ""
 "\n"
 "<em>Больше локальных слов и их толкований — в нашем <a href='{url}'>словаре</a>.</em>"
 
-#: features/glossary.py:188
+#: features/glossary.py:160
 msgid "GLOSSARY_TRIGGERED_EXPLANATION_HEADER"
 msgstr "Позвольте, я поясню некоторые слова:\n"
 
-#: features/glossary.py:217
+#: features/glossary.py:189
 msgid "GLOSSARY_EMPTY_CONTEXT"
 msgstr "За последние несколько минут мне не встречались слова, которые есть в моём словаре."
 
-#: features/glossary.py:220
+#: features/glossary.py:192
 msgid "GLOSSARY_EXPLANATION_HEADER"
 msgstr "Непонятные слова в недавней беседе:\n"
 
-#: features/glossary.py:259
+#: features/glossary.py:231
 msgid "GLOSSARY_WHATISIT_FUZZY_MATCH"
 msgstr "Такого слова нет в моём словаре, но есть несколько похожих."
 
-#: features/glossary.py:265
+#: features/glossary.py:237
 msgid "GLOSSARY_I_DO_NOT_KNOW"
 msgstr "Я не знаю. Попрошу добавить это слово в мой словарь."
 
-#: features/glossary.py:294
+#: features/glossary.py:266
 msgid "GLOSSARY_UNKNOWN_COMMAND {url}"
 msgstr ""
 "Я понимаю просьбы <em>помочь</em>, <em>объяснить</em>, <em>расшифровать</em> и <em>перевести</em>. Найду непонятные слова в беседе и приведу толкования из <a href='{url}'>словаря</a>.\n"
 "\n"
 "Также меня можно спросить, <em>что значит</em> или <em>что означает</em> конкретное слово — постараюсь найти ответ."
 
-#: features/glossary.py:296
+#: features/glossary.py:268
 msgid "GLOSSARY_UNKNOWN_COMMAND"
 msgstr ""
 "Я понимаю просьбы <em>помочь</em>, <em>объяснить</em>, <em>расшифровать</em> и <em>перевести</em>. Найду непонятные слова в беседе и приведу толкования из словаря.\n"
 "\n"
 "Также меня можно спросить, <em>что значит</em> или <em>что означает</em> конкретное слово — постараюсь найти ответ."
 
-#: features/glossary.py:314
-msgid "GLOSSARY_MESSAGE_DM_ADMIN_REQUEST_TERMS"
-msgstr "Ожидаю CSV-файл с глоссарием."
+#: features/glossary.py:272
+msgid "GLOSSARY_FEATURE_TITLE"
+msgstr "Глоссарий"
 
-#: features/glossary.py:329
-msgid "GLOSSARY_MESSAGE_DM_ADMIN_TERMS_UPDATED"
-msgstr "Принято."
-
-#: features/glossary.py:350
+#: features/glossary.py:296
 msgid "GLOSSARY_COMMAND_EXPLAIN"
 msgstr "((объ|по)ясн(ять|ить|и|ишь)|расшифр(овывать|овать|уй|уешь)|перев(одить|ести|еди|едешь|едёшь)|пом(огать|очь|оги|ожешь))"
 
-#: features/glossary.py:351
+#: features/glossary.py:297
 msgid "GLOSSARY_COMMAND_WHATISIT"
 msgstr "что (значит|означает|такое) (?P<term>\\w+)"
 
-#: features/glossary.py:361
-msgid "GLOSSARY_BUTTON_DOWNLOAD_TERMS"
-msgstr "Выгрузить глоссарий"
-
-#: features/glossary.py:363
-msgid "GLOSSARY_BUTTON_UPLOAD_TERMS"
-msgstr "Загрузить глоссарий"
-
-#: features/macros.py:92
+#: features/macros.py:89
 msgid "MACROS_FILE_TEMPLATE"
 msgstr ""
 "В этом файле заданы макросы.\n"
@@ -258,86 +290,74 @@ msgstr ""
 "\n"
 "Всем привет! Я помогаю людям в этой группе. Отправьте мне личное сообщение, и я расскажу, что я умею. Также взгляните на мой <a href=\"https://github.com/alex-voodoo/diaspora\">свободный и открытый исходный код</a>!"
 
-#: features/macros.py:119 features/macros.py:243
-msgid "GENERIC_BUTTON_CANCEL"
-msgstr "❌ Отмена"
-
 #: features/macros.py:136
-msgid "MACROS_MESSAGE_DM_ADMIN_FILE_UPDATED"
-msgstr "Принято."
-
-#: features/macros.py:159
-msgid "MACROS_MESSAGE_DM_ADMIN_REQUEST_FILE"
-msgstr "Ожидаю текстовый файл."
-
-#: features/macros.py:185
 msgid "MACROS_MESSAGE_DM_ADMIN_NO_MACROS_DEFINED"
 msgstr "Не задано ни одного макроса."
 
-#: features/macros.py:188
+#: features/macros.py:139
 msgid "MACROS_MESSAGE_DM_ADMIN_WAIT"
 msgstr "Подождите немного…"
 
-#: features/macros.py:191 features/macros.py:213
+#: features/macros.py:142 features/macros.py:164
 msgid "MACROS_MESSAGE_DM_ADMIN_SELECT_MACRO"
 msgstr "Выберите макрос."
 
-#: features/macros.py:202
+#: features/macros.py:153
 msgid "MACROS_MESSAGE_DM_ADMIN_CANCELLED"
 msgstr "Отменено."
 
-#: features/macros.py:234
+#: features/macros.py:185
 msgid "MACROS_MESSAGE_DM_ADMIN_INDEX_ERROR"
 msgstr "Макрос не найден. Вероятно, набор макросов был изменён другим администратором."
 
-#: features/macros.py:240
+#: features/macros.py:191
 msgid "MACROS_MESSAGE_DM_ADMIN_MACRO_PREVIEW {body} {caption}"
 msgstr ""
 "Вы собираетесь отправить макрос «{caption}»:\n"
 "\n"
 "{body}"
 
-#: features/macros.py:245
+#: features/macros.py:196
 msgid "GENERIC_BUTTON_OK"
 msgstr "✅ OK"
 
-#: features/macros.py:252
+#: features/macros.py:203
 msgid "MACROS_MESSAGE_DM_ADMIN_MACRO_SENT {caption}"
 msgstr "Отправлен макрос «{caption}»."
 
-#: features/macros.py:287
-msgid "MACROS_BUTTON_DOWNLOAD"
-msgstr "Выгрузить макросы"
+#: features/macros.py:214
+msgid "MACROS_FEATURE_TITLE"
+msgstr "Макросы"
 
-#: features/macros.py:288
-msgid "MACROS_BUTTON_UPLOAD"
-msgstr "Загрузить макросы"
-
-#: features/macros.py:305
-msgid "MACRO_COMMAND_DESCRIPTION"
+#: features/macros.py:255
+msgid "MACROS_MACRO_COMMAND_DESCRIPTION"
 msgstr "Отправить макрос (стандартное сообщение)"
 
-#: features/moderation/admin.py:42
+#: features/moderation/admin.py:44
 msgid "MODERATION_MESSAGE_DM_ADMIN_REQUEST_COMPLAINT_REASONS"
 msgstr "Ожидаю JSON-файл."
 
-#: features/moderation/admin.py:71
+#: features/moderation/admin.py:73
 msgid "MODERATION_MESSAGE_DM_ADMIN_COMPLAINT_REASONS_IMPORTED"
 msgstr "Принято."
 
-#: features/moderation/admin.py:74
+#: features/moderation/admin.py:76
 msgid "MODERATION_MESSAGE_DM_ADMIN_INVALID_JSON"
 msgstr "Неверный формат файла."
 
-#: features/moderation/admin.py:77 features/services/admin.py:79
+#: features/moderation/admin.py:79 features/services/admin.py:81
 msgid "ADMIN_MESSAGE_DM_INTERNAL_ERROR"
 msgstr "Произошла внутренняя ошибка. Подробности должны быть в журнале."
 
-#: features/moderation/admin.py:91
+#: features/moderation/admin.py:86
+msgid "MODERATION_FEATURE_TITLE"
+msgstr "Модерация"
+
+#: features/moderation/admin.py:87
 msgid "MODERATION_ADMIN_BUTTON_EXPORT_COMPLAINT_REASONS"
 msgstr "Выгрузить причины жалоб"
 
-#: features/moderation/admin.py:93
+#: features/moderation/admin.py:89
 msgid "MODERATION_ADMIN_BUTTON_IMPORT_COMPLAINT_REASONS"
 msgstr "Загрузить причины жалоб"
 
@@ -439,56 +459,60 @@ msgstr "Несколько участников группы пожаловал�
 msgid "MODERATION_REASON_CANCEL"
 msgstr "⨂ Отмена"
 
-#: features/services/admin.py:44
+#: features/services/admin.py:46
 msgid "SERVICES_MESSAGE_DM_ADMIN_REQUEST_DB"
 msgstr "Ожидаю JSON-файл."
 
-#: features/services/admin.py:73
+#: features/services/admin.py:75
 msgid "SERVICES_MESSAGE_DM_ADMIN_DB_IMPORTED"
 msgstr "Принято."
 
-#: features/services/admin.py:76
+#: features/services/admin.py:78
 msgid "SERVICES_MESSAGE_DM_ADMIN_INVALID_JSON"
 msgstr "Неверный формат файла."
 
-#: features/services/admin.py:90
+#: features/services/admin.py:92
 msgid "SERVICES_VIEW_COUNT_S {count}"
 msgid_plural "SERVICES_VIEW_COUNT_P {count}"
 msgstr[0] "{count} просмотр"
 msgstr[1] "{count} просмотра"
 msgstr[2] "{count} просмотров"
 
-#: features/services/admin.py:94
+#: features/services/admin.py:96
 msgid "SERVICES_VIEWER_COUNT_S {count}"
 msgid_plural "SERVICES_VIEWER_COUNT_P {count}"
 msgstr[0] "{count} пользователь"
 msgstr[1] "{count} пользователя"
 msgstr[2] "{count} пользователей"
 
-#: features/services/admin.py:105
+#: features/services/admin.py:107
 msgid "ADMIN_MESSAGE_DM_STATS_EMPTY"
 msgstr "Статистики пока нет."
 
-#: features/services/admin.py:109
+#: features/services/admin.py:111
 msgid "SERVICES_MESSAGE_DM_ADMIN_STATS_HEADER_S {days} {from_date}"
 msgid_plural "SERVICES_MESSAGE_DM_ADMIN_STATS_HEADER_P {days} {from_date}"
 msgstr[0] "<b>Просмотры категорий за последний {days} день (с {from_date})</b>"
 msgstr[1] "<b>Просмотры категорий за последние {days} дня (с {from_date})</b>"
 msgstr[2] "<b>Просмотры категорий за последние {days} дней (с {from_date})</b>"
 
-#: features/services/admin.py:124
+#: features/services/admin.py:126
 msgid "SERVICES_MESSAGE_DM_ADMIN_STATS_FOOTER_ADMINISTRATORS_EXCLUDED"
 msgstr "Активность администраторов исключена из статистики."
 
-#: features/services/admin.py:138
+#: features/services/admin.py:133
+msgid "SERVICES_FEATURE_TITLE"
+msgstr "Услуги"
+
+#: features/services/admin.py:134
 msgid "SERVICES_ADMIN_BUTTON_EXPORT_DB"
 msgstr "Выгрузить книгу услуг"
 
-#: features/services/admin.py:140
+#: features/services/admin.py:136
 msgid "SERVICES_ADMIN_BUTTON_IMPORT_DB"
 msgstr "Загрузить книгу услуг"
 
-#: features/services/admin.py:142
+#: features/services/admin.py:138
 msgid "SERVICES_ADMIN_BUTTON_STATS"
 msgstr "Статистика книги услуг"
 
@@ -789,4 +813,3 @@ msgstr[2] ""
 #: features/services/state.py:376
 msgid "SERVICES_CATEGORY_LIST_TITLE"
 msgstr "Список категорий"
-
