@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  beta\n"
 "Report-Msgid-Bugs-To: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
-"POT-Creation-Date: 2026-11-08 20:58+0100\n"
+"POT-Creation-Date: 2026-11-16 22:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
 "Language: en\n"
@@ -95,79 +95,79 @@ msgstr "Report for error <code>{error_uuid}</code>"
 msgid "MESSAGE_DM_INTERNAL_ERROR {error_uuid}"
 msgstr "Something went wrong (in me). The error is registered with code <code>{error_uuid}</code>. I will notify my administrator."
 
-#: bot.py:203
+#: bot.py:206
 msgid "COMMAND_DESCRIPTION_START"
-msgstr "Main menu"
+msgstr "Let us begin from scratch"
 
-#: bot.py:211
+#: bot.py:219
 msgid "MESSAGE_ADMIN_HELLO_ON_STARTUP"
 msgstr "I am online."
 
-#: common/admin.py:50
+#: common/admin.py:48
 msgid "GENERIC_BUTTON_DOWNLOAD"
 msgstr "📤 Download"
 
-#: common/admin.py:51
+#: common/admin.py:49
 msgid "GENERIC_BUTTON_UPLOAD"
 msgstr "📥 Upload"
 
-#: common/admin.py:52 common/admin.py:155 features/macros.py:109
-#: features/macros.py:194
+#: common/admin.py:50 common/admin.py:153 features/bazaar/core.py:64
+#: features/bazaar/core.py:135 features/macros.py:109 features/macros.py:194
 msgid "GENERIC_BUTTON_CANCEL"
 msgstr "❌ Cancel"
 
-#: common/admin.py:54
+#: common/admin.py:52
 msgid "GENERIC_MESSAGE_FILE_SENT"
 msgstr "File sent."
 
-#: common/admin.py:55
+#: common/admin.py:53
 msgid "GENERIC_MESSAGE_AWAITING_FILE"
 msgstr "Awaiting file."
 
-#: common/admin.py:56
+#: common/admin.py:54
 msgid "GENERIC_MESSAGE_FILE_UPLOAD_ACCEPTED"
 msgstr "Uploaded file accepted."
 
-#: common/admin.py:57
+#: common/admin.py:55
 msgid "GENERIC_MESSAGE_FILE_UPLOAD_CANCELLED"
 msgstr "Upload cancelled."
 
-#: common/admin.py:168 common/admin.py:294
+#: common/admin.py:166 common/admin.py:292
 msgid "GENERIC_BUTTON_BACK"
 msgstr "⬅ Back"
 
-#: common/admin.py:185
+#: common/admin.py:183
 msgid "ADMIN_MESSAGE_DM_EXPECTED_REGULAR_FILE"
 msgstr "Please send a regular file."
 
-#: common/admin.py:190
+#: common/admin.py:188
 msgid "ADMIN_MESSAGE_DM_UNEXPECTED_FILE_TYPE {expected} {actual}"
 msgstr "Wrong file type! Expected <code>{expected}</code> but got <code>{actual}</code> instead."
 
-#: common/admin.py:224
+#: common/admin.py:222
 msgid "ADMIN_MESSAGE_DM_VALIDATION_FAILED {message}"
 msgstr ""
 "This file cannot be used.\n"
 "{message}"
 
-#: common/admin.py:247
+#: common/admin.py:245
 msgid "ADMIN_MESSAGE_DM_OS_ERROR_WHILE_SAVING {error}"
 msgstr ""
 "Something terrible happened:\n"
 "{error}"
 
-#: common/admin.py:275 common/admin.py:301
+#: common/admin.py:273 common/admin.py:299
 msgid "MESSAGE_DM_ADMIN {since} {uptime}"
 msgstr ""
 "Online since {since} ({uptime}).\n"
 "\n"
 "Select a section."
 
-#: common/admin.py:283
+#: common/admin.py:281
 msgid "MESSAGE_DM_ADMIN_CANCELLED"
 msgstr "Cancelled."
 
-#: common/admin.py:330
+#: common/admin.py:323
 msgid "COMMAND_DESCRIPTION_ADMIN"
 msgstr "Administrator's menu"
 
@@ -247,29 +247,29 @@ msgstr "This word is not in my list, but here are some similar ones."
 msgid "GLOSSARY_I_DO_NOT_KNOW"
 msgstr "I don't know!"
 
-#: features/glossary.py:266
+#: features/glossary.py:269
 msgid "GLOSSARY_UNKNOWN_COMMAND {url}"
 msgstr ""
 "I can <b>explain</b> words in the recent discussion that could appear unclear to people. All words can be found in the <a href='{url}'>dictionary</a>.\n"
 "\n"
 "Also you can ask me <b>what does something mean</b>, and I will give the explanation if I have it."
 
-#: features/glossary.py:268
+#: features/glossary.py:271
 msgid "GLOSSARY_UNKNOWN_COMMAND"
 msgstr ""
 "I can <b>explain</b> words in the recent discussion that could appear unclear to people.\n"
 "\n"
 "Also you can ask me <b>what does something mean</b>, and I will give the explanation if I have it."
 
-#: features/glossary.py:272
+#: features/glossary.py:275
 msgid "GLOSSARY_FEATURE_TITLE"
 msgstr "Glossary"
 
-#: features/glossary.py:296
+#: features/glossary.py:299
 msgid "GLOSSARY_COMMAND_EXPLAIN"
 msgstr "(decipher|explain|translate|help)"
 
-#: features/glossary.py:297
+#: features/glossary.py:300
 msgid "GLOSSARY_COMMAND_WHATISIT"
 msgstr "what is (?P<term>\\w+)"
 
@@ -315,7 +315,7 @@ msgstr ""
 "\n"
 "{body}"
 
-#: features/macros.py:196
+#: features/bazaar/core.py:137 features/macros.py:196
 msgid "GENERIC_BUTTON_OK"
 msgstr "✅ OK"
 
@@ -327,9 +327,37 @@ msgstr "Sent a macro: \"{caption}\"."
 msgid "MACROS_FEATURE_TITLE"
 msgstr "Macros"
 
-#: features/macros.py:255
+#: features/macros.py:252
 msgid "MACROS_MACRO_COMMAND_DESCRIPTION"
 msgstr "Send a macro (a standard message)"
+
+#: features/bazaar/core.py:48
+msgid "BAZAAR_MESSAGE_DM_ADMIN_BAZAAR_CHANNEL_ID {channel_id}"
+msgstr "Channel ID: <code>{channel_id}</code>."
+
+#: features/bazaar/core.py:62
+msgid "BAZAAR_MESSAGE_DM_INTRO"
+msgstr "Send your listing to me, and I will forward it to the channel. You will review it once again before I publish it. If you attach several pictures, do not forget to group them."
+
+#: features/bazaar/core.py:74
+msgid "BAZAAR_MESSAGE_DM_CANCELLED"
+msgstr "Cancelled."
+
+#: features/bazaar/core.py:133
+msgid "BAZAAR_MESSAGE_DM_CONFIRM_LISTING"
+msgstr "Your listing is ready to be published. Review it once again, and edit your message if you need. After it is published, it cannot be edited. I will forward your message when you press OK."
+
+#: features/bazaar/core.py:153
+msgid "BAZAAR_MESSAGE_DM_LISTING_SENT"
+msgstr "Your listing is published."
+
+#: features/bazaar/core.py:158
+msgid "BAZAAR_MESSAGE_MC_LISTING_SENT {channel_id} {message_id}"
+msgstr "<a href=\"https://t.me/{channel_id}/{message_id}\">New listing</a>!"
+
+#: features/bazaar/core.py:197
+msgid "BAZAAR_BAZAAR_COMMAND_DESCRIPTION"
+msgstr "Post a listing"
 
 #: features/moderation/admin.py:44
 msgid "MODERATION_MESSAGE_DM_ADMIN_REQUEST_COMPLAINT_REASONS"

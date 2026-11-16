@@ -248,6 +248,16 @@ class Settings:
         # Minimum interval between sending macros, in minutes.  Default is 1.
         self.MACROS_INTERVAL_MINUTES = 1
 
+        # --------------------------------------------------------------------------------------------------------------
+        # Bazaar
+        #
+        # Classifieds. Publishes announcements posted by users in the special channel.
+
+        # Whether macros are enabled.  Default is false.
+        self.BAZAAR_ENABLED = False
+        # ID of the channel where the bot posts the messages.  Mandatory if the feature is enabled.  Default is 0.
+        self.BAZAAR_CHANNEL_ID = 0
+
         # YAML_SETTINGS
 
         # Working mode.

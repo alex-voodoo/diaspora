@@ -14,7 +14,7 @@ from telegram import BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, Upd
 from telegram.ext import Application, CallbackQueryHandler, CommandHandler, ContextTypes, ConversationHandler, \
     MessageHandler, filters
 
-from . import i18n
+from . import commands, i18n
 from .bot import reply, send
 from .checks import is_admin
 from .messaging_helpers import safe_delete_message, talking_private
@@ -27,8 +27,6 @@ _QUERY_ADMIN_FEATURE_RE = re.compile("^admin-feature:(\\d+)$")
 _COMMAND_ADMIN_FEATURE_CANCEL = "admin_feature-cancel"
 
 _ADMIN_UPLOADING = 1
-
-feature_commands = None
 
 _feature_admin_handlers = []
 
@@ -321,10 +319,5 @@ def init(application: Application) -> None:
 
 
 def post_init():
-    global feature_commands
-
-    if not feature_commands:
-        feature_commands = []
-
-    feature_commands += [
-        BotCommand(command=_COMMAND_ADMIN, description=i18n.default().gettext("COMMAND_DESCRIPTION_ADMIN"))]
+    commands.register_for_admin(
+        BotCommand(command=_COMMAND_ADMIN, description=i18n.default().gettext("COMMAND_DESCRIPTION_ADMIN")))

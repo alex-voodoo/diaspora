@@ -14,7 +14,7 @@ from collections import deque
 import httpx
 import telegram
 from langdetect import detect, lang_detect_exception
-from telegram import BotCommand, LinkPreviewOptions, MenuButtonCommands, Update
+from telegram import BotCommand, LinkPreviewOptions, Update, BotCommandScopeChatMember, BotCommandScopeChat
 from telegram.constants import ParseMode
 from telegram.ext import Application, CommandHandler, ContextTypes, Defaults, filters, MessageHandler
 
@@ -28,14 +28,14 @@ logging.basicConfig(format="[%(asctime)s %(levelname)s %(name)s %(filename)s:%(l
                     level=logging.INFO)
 logging.getLogger("httpx").setLevel(logging.WARNING)
 
-from common import admin, db, i18n
-from common.checks import is_admin, is_member_of_chat
+from common import admin, commands, db, i18n
+from common.checks import is_member_of_chat
 from common.messaging_helpers import safe_delete_message, self_destructing_reply, talking_private
 from common.settings import settings
-from features import antispam, glossary, macros, moderation, services
+from features import antispam, bazaar, glossary, macros, moderation, services
 
 # Groups for handlers
-_GROUP_ANTISPAM, _GROUP_SERVICES, _GROUP_LANGUAGE_MODERATION, _GROUP_GLOSSARY, _GROUP_MACROS, _GROUP_MODERATION, _GROUP_GREETING = range(7)
+_GROUP_ANTISPAM, _GROUP_SERVICES, _GROUP_LANGUAGE_MODERATION, _GROUP_GLOSSARY, _GROUP_MACROS, _GROUP_MODERATION, _GROUP_GREETING, _GROUP_BAZAAR = range(8)
 # Commands, sequences, and responses
 COMMAND_START, COMMAND_HELP = ("start", "help")
 
@@ -199,13 +199,21 @@ async def post_init(application: Application) -> None:
     antispam.post_init(application, _GROUP_ANTISPAM)
     glossary.post_init(application, _GROUP_GLOSSARY)
     macros.post_init(application, _GROUP_MACROS)
+    bazaar.post_init(application, _GROUP_BAZAAR)
 
-    commands = [BotCommand(command=COMMAND_START, description=trans.gettext("COMMAND_DESCRIPTION_START"))]
-    commands += admin.feature_commands
-    await bot.set_my_commands(commands)
+    await bot.delete_my_commands()
+
+    command_list = [BotCommand(command=COMMAND_START, description=trans.gettext("COMMAND_DESCRIPTION_START"))]
+    command_list += commands.for_user()
+    logging.info(f"Setting commands for everyone: {command_list}")
+    await bot.set_my_commands(command_list)
+
+    command_list += commands.for_admin()
 
     for administrator in settings.ADMINISTRATORS:
-        await bot.set_chat_menu_button(administrator["id"], MenuButtonCommands())
+        # await bot.set_chat_menu_button(administrator["id"], MenuButtonCommands())
+        logging.info(f"Setting commands for {administrator}: {command_list}")
+        await bot.set_my_commands(command_list, BotCommandScopeChat(administrator["id"]))
 
     if settings.DEVELOPER_CHAT_ID:
         await send(application, settings.DEVELOPER_CHAT_ID, i18n.default().gettext("MESSAGE_ADMIN_HELLO_ON_STARTUP"))
@@ -246,6 +254,7 @@ def main() -> None:
     glossary.init(application, _GROUP_GLOSSARY)
     macros.init(application, _GROUP_MACROS)
     moderation.init(application, _GROUP_MODERATION)
+    bazaar.init(application, _GROUP_BAZAAR)
 
     if settings.GREETING_ENABLED:
         application.add_handler(MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS, greet_new_member), _GROUP_GREETING)

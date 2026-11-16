@@ -249,6 +249,9 @@ async def _process_bot_mention(update: Update, context: ContextTypes.DEFAULT_TYP
     `recent_triggers` list, and clears that list, or says that there is nothing to explain.
     """
 
+    if update.effective_chat.id != settings.MAIN_CHAT_ID:
+        return
+
     if not update.effective_message.text.startswith(context.bot.name):
         return
 

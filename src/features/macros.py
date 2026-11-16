@@ -25,8 +25,8 @@ import re
 from telegram import BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import Application, CallbackQueryHandler, CommandHandler, ContextTypes
 
-from common import admin, i18n
-from common.bot import reply, send
+from common import admin, commands, i18n
+from common.bot import send
 from common.checks import is_admin
 from common.messaging_helpers import safe_delete_message, talking_private
 from common.settings import settings
@@ -248,8 +248,5 @@ def post_init(_application: Application, _group: int):
     if not settings.MACROS_ENABLED:
         return
 
-    if not admin.feature_commands:
-        admin.feature_commands = []
-
-    admin.feature_commands.append(
+    commands.register_for_admin(
         BotCommand(command=_COMMAND_MACRO, description=i18n.default().gettext("MACROS_MACRO_COMMAND_DESCRIPTION")))
