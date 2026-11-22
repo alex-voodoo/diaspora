@@ -22,7 +22,7 @@ from telegram.constants import ChatType
 from telegram.ext import (Application, CallbackQueryHandler, CommandHandler, ContextTypes, ConversationHandler,
                           filters, MessageHandler)
 
-from common import bot, commands, i18n, messaging_helpers, util
+from common import bot, checks, commands, i18n, messaging_helpers, util
 from common.settings import settings
 
 _COMMAND_BAZAAR = "bazaar"
@@ -50,14 +50,27 @@ async def _capture_channel_id(update: Update, context: ContextTypes.DEFAULT_TYPE
 
 
 async def _handle_command_bazaar(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
-    if not await messaging_helpers.talking_private(update, context):
+    """Start the conversation that will result in a listing posted in the channel
+
+    Does the initial checks:
+    - The user must be found in the main chat
+    - This must be a private conversation
+
+    Then responds with an invitation to send the message that will be forwarded to the channel. The invitation has a
+    Cancel button so the user can interrupt the process.
+    """
+
+    user = update.effective_user
+
+    if (not await messaging_helpers.talking_private(update, context)
+            or not await checks.is_member_of_chat(settings.MAIN_CHAT_ID, user, context)):
         return ConversationHandler.END
 
-    trans = i18n.trans(update.effective_user)
+    trans = i18n.trans(user)
 
     context.user_data[_COMMAND_BAZAAR] = {
         _FROM_CHAT_ID: update.effective_chat.id,
-        _TRANSLATION: i18n.trans(update.effective_user),
+        _TRANSLATION: trans,
         _MESSAGE_IDS: [],
         _START_MESSAGE: await bot.send(context, update.effective_chat.id, trans.gettext("BAZAAR_MESSAGE_DM_INTRO"),
                                        InlineKeyboardMarkup(
@@ -71,7 +84,7 @@ async def _handle_query_cancel_command_bazaar(update: Update, context: ContextTy
     if _COMMAND_BAZAAR in context.user_data:
         del context.user_data[_COMMAND_BAZAAR]
     await update.callback_query.edit_message_text(
-        i18n.default().gettext("BAZAAR_MESSAGE_DM_CANCELLED"))
+        i18n.trans(update.effective_user).gettext("BAZAAR_MESSAGE_DM_CANCELLED"))
     return ConversationHandler.END
 
 
@@ -164,24 +177,23 @@ async def _handle_query_bazaar_confirm(update: Update, context: ContextTypes.DEF
 def init(application: Application, group: int):
     """Prepare the feature as defined in the configuration"""
 
-    if not settings.BAZAAR_ENABLED:
+    if not settings.BAZAAR_ENABLED or settings.BAZAAR_CHANNEL_ID == 0:
         return
 
-    if settings.BAZAAR_CHANNEL_ID != 0:
-        application.add_handler(
-            ConversationHandler(
-                entry_points=[CommandHandler(_COMMAND_BAZAAR, _handle_command_bazaar)],
-                states={_AWAITING_POST: [
-                    MessageHandler(filters.TEXT | filters.ATTACHMENT, _handle_first_listing_message),
-                    CallbackQueryHandler(_handle_query_cancel_command_bazaar, pattern=_QUERY_BAZAAR_CANCEL)]},
-                fallbacks=[]),
-            group=group)
-        application.add_handler(MessageHandler(filters.TEXT | filters.ATTACHMENT, _handle_potential_listing_addition),
-                                group=group)
-        application.add_handler(CallbackQueryHandler(_handle_query_cancel_command_bazaar, pattern=_QUERY_BAZAAR_CANCEL),
-                                group=group)
-        application.add_handler(CallbackQueryHandler(_handle_query_bazaar_confirm, pattern=_QUERY_BAZAAR_CONFIRM),
-                                group=group)
+    application.add_handler(
+        ConversationHandler(
+            entry_points=[CommandHandler(_COMMAND_BAZAAR, _handle_command_bazaar)],
+            states={_AWAITING_POST: [
+                MessageHandler(filters.TEXT | filters.ATTACHMENT, _handle_first_listing_message),
+                CallbackQueryHandler(_handle_query_cancel_command_bazaar, pattern=_QUERY_BAZAAR_CANCEL)]},
+            fallbacks=[]),
+        group=group)
+    application.add_handler(MessageHandler(filters.TEXT | filters.ATTACHMENT, _handle_potential_listing_addition),
+                            group=group)
+    application.add_handler(CallbackQueryHandler(_handle_query_cancel_command_bazaar, pattern=_QUERY_BAZAAR_CANCEL),
+                            group=group)
+    application.add_handler(CallbackQueryHandler(_handle_query_bazaar_confirm, pattern=_QUERY_BAZAAR_CONFIRM),
+                            group=group)
 
 
 def post_init(application: Application, group: int):
@@ -192,6 +204,6 @@ def post_init(application: Application, group: int):
 
     if settings.BAZAAR_CHANNEL_ID == 0:
         application.add_handler(MessageHandler(filters.Mention(application.bot.name), _capture_channel_id), group=group)
-
-    commands.register_for_user(
-        BotCommand(command=_COMMAND_BAZAAR, description=i18n.default().gettext("BAZAAR_BAZAAR_COMMAND_DESCRIPTION")))
+    else:
+        commands.register_for_user(
+            BotCommand(command=_COMMAND_BAZAAR, description=i18n.default().gettext("BAZAAR_BAZAAR_COMMAND_DESCRIPTION")))

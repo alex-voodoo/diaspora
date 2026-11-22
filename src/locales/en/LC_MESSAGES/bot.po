@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  beta\n"
 "Report-Msgid-Bugs-To: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
-"POT-Creation-Date: 2026-11-16 22:31+0100\n"
+"POT-Creation-Date: 2026-11-22 18:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
 "Language: en\n"
@@ -111,8 +111,8 @@ msgstr "📤 Download"
 msgid "GENERIC_BUTTON_UPLOAD"
 msgstr "📥 Upload"
 
-#: common/admin.py:50 common/admin.py:153 features/bazaar/core.py:64
-#: features/bazaar/core.py:135 features/macros.py:109 features/macros.py:194
+#: common/admin.py:50 common/admin.py:153 features/bazaar/core.py:77
+#: features/bazaar/core.py:148 features/macros.py:109 features/macros.py:194
 msgid "GENERIC_BUTTON_CANCEL"
 msgstr "❌ Cancel"
 
@@ -315,7 +315,7 @@ msgstr ""
 "\n"
 "{body}"
 
-#: features/bazaar/core.py:137 features/macros.py:196
+#: features/bazaar/core.py:150 features/macros.py:196
 msgid "GENERIC_BUTTON_OK"
 msgstr "✅ OK"
 
@@ -335,27 +335,27 @@ msgstr "Send a macro (a standard message)"
 msgid "BAZAAR_MESSAGE_DM_ADMIN_BAZAAR_CHANNEL_ID {channel_id}"
 msgstr "Channel ID: <code>{channel_id}</code>."
 
-#: features/bazaar/core.py:62
+#: features/bazaar/core.py:75
 msgid "BAZAAR_MESSAGE_DM_INTRO"
 msgstr "Send your listing to me, and I will forward it to the channel. You will review it once again before I publish it. If you attach several pictures, do not forget to group them."
 
-#: features/bazaar/core.py:74
+#: features/bazaar/core.py:87
 msgid "BAZAAR_MESSAGE_DM_CANCELLED"
 msgstr "Cancelled."
 
-#: features/bazaar/core.py:133
+#: features/bazaar/core.py:146
 msgid "BAZAAR_MESSAGE_DM_CONFIRM_LISTING"
 msgstr "Your listing is ready to be published. Review it once again, and edit your message if you need. After it is published, it cannot be edited. I will forward your message when you press OK."
 
-#: features/bazaar/core.py:153
+#: features/bazaar/core.py:166
 msgid "BAZAAR_MESSAGE_DM_LISTING_SENT"
 msgstr "Your listing is published."
 
-#: features/bazaar/core.py:158
+#: features/bazaar/core.py:171
 msgid "BAZAAR_MESSAGE_MC_LISTING_SENT {channel_id} {message_id}"
 msgstr "<a href=\"https://t.me/{channel_id}/{message_id}\">New listing</a>!"
 
-#: features/bazaar/core.py:197
+#: features/bazaar/core.py:209
 msgid "BAZAAR_BAZAAR_COMMAND_DESCRIPTION"
 msgstr "Post a listing"
 
@@ -827,3 +827,4 @@ msgstr[1] ""
 #: features/services/state.py:376
 msgid "SERVICES_CATEGORY_LIST_TITLE"
 msgstr "List of categories"
+

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  beta\n"
 "Report-Msgid-Bugs-To: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
-"POT-Creation-Date: 2026-11-16 22:31+0100\n"
+"POT-Creation-Date: 2026-11-22 18:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
 "Language: ru\n"
@@ -111,8 +111,8 @@ msgstr "📤 Экспортировать"
 msgid "GENERIC_BUTTON_UPLOAD"
 msgstr "📥 Импортировать"
 
-#: common/admin.py:50 common/admin.py:153 features/bazaar/core.py:64
-#: features/bazaar/core.py:135 features/macros.py:109 features/macros.py:194
+#: common/admin.py:50 common/admin.py:153 features/bazaar/core.py:77
+#: features/bazaar/core.py:148 features/macros.py:109 features/macros.py:194
 msgid "GENERIC_BUTTON_CANCEL"
 msgstr "❌ Отмена"
 
@@ -317,7 +317,7 @@ msgstr ""
 "\n"
 "{body}"
 
-#: features/bazaar/core.py:137 features/macros.py:196
+#: features/bazaar/core.py:150 features/macros.py:196
 msgid "GENERIC_BUTTON_OK"
 msgstr "✅ OK"
 
@@ -337,27 +337,27 @@ msgstr "Отправить макрос (стандартное сообщени
 msgid "BAZAAR_MESSAGE_DM_ADMIN_BAZAAR_CHANNEL_ID {channel_id}"
 msgstr "Идентификатор канала: <code>{channel_id}</code>."
 
-#: features/bazaar/core.py:62
+#: features/bazaar/core.py:75
 msgid "BAZAAR_MESSAGE_DM_INTRO"
 msgstr "Пришлите мне ваше объявление, и я перешлю его в канал. Перед публикацией можно будет проверить ещё раз. Если отправляете несколько картинок, не забудьте включить группировку."
 
-#: features/bazaar/core.py:74
+#: features/bazaar/core.py:87
 msgid "BAZAAR_MESSAGE_DM_CANCELLED"
 msgstr "Отменено."
 
-#: features/bazaar/core.py:133
+#: features/bazaar/core.py:146
 msgid "BAZAAR_MESSAGE_DM_CONFIRM_LISTING"
 msgstr "Объявление готово к публикации. Сейчас вы можете ещё раз всё проверить. Если нашли неточность, отредактируйте своё сообщение. Исправить объявление после публикации не получится. Нажмите кнопку OK для пересылки объявления в канал."
 
-#: features/bazaar/core.py:153
+#: features/bazaar/core.py:166
 msgid "BAZAAR_MESSAGE_DM_LISTING_SENT"
 msgstr "Объявление опубликовано."
 
-#: features/bazaar/core.py:158
+#: features/bazaar/core.py:171
 msgid "BAZAAR_MESSAGE_MC_LISTING_SENT {channel_id} {message_id}"
 msgstr "<a href=\"https://t.me/{channel_id}/{message_id}\">Новое объявление</a>!"
 
-#: features/bazaar/core.py:197
+#: features/bazaar/core.py:209
 msgid "BAZAAR_BAZAAR_COMMAND_DESCRIPTION"
 msgstr "Подать объявление"
 
@@ -841,3 +841,4 @@ msgstr[2] ""
 #: features/services/state.py:376
 msgid "SERVICES_CATEGORY_LIST_TITLE"
 msgstr "Список категорий"
+
