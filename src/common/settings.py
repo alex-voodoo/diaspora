@@ -251,12 +251,19 @@ class Settings:
         # --------------------------------------------------------------------------------------------------------------
         # Bazaar
         #
-        # Classifieds. Publishes announcements posted by users in the special channel.
+        # Classifieds. Users may send a listing to the bot, and it will forward it to a dedicated channel.
+        #
+        # Setup:
+        # 1. Enable the feature. Add the bot to the channel where listings are published.
+        # 2. In the channel, post a message that mentions the bot. It will send you the ID of the channel privately.
+        # 3. Update the BAZAAR_CHANNEL_ID below with the given ID.
 
-        # Whether macros are enabled.  Default is false.
+        # Whether the feature is enabled.  Default is false.
         self.BAZAAR_ENABLED = False
-        # ID of the channel where the bot posts the messages.  Mandatory if the feature is enabled.  Default is 0.
+        # ID of the channel where the bot forwards the listings to.  Mandatory if the feature is enabled.  Default is 0.
         self.BAZAAR_CHANNEL_ID = 0
+        # If true, sends a notification to the main chat after a new listing is posted.  Default is false.
+        self.BAZAAR_NOTIFY_MAIN_CHAT = False
 
         # YAML_SETTINGS
 

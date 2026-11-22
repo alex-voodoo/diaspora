@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  beta\n"
 "Report-Msgid-Bugs-To: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
-"POT-Creation-Date: 2026-11-22 18:28+0100\n"
+"POT-Creation-Date: 2026-11-22 20:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
 "Language: en\n"
@@ -351,11 +351,11 @@ msgstr "Your listing is ready to be published. Review it once again, and edit yo
 msgid "BAZAAR_MESSAGE_DM_LISTING_SENT"
 msgstr "Your listing is published."
 
-#: features/bazaar/core.py:171
+#: features/bazaar/core.py:172
 msgid "BAZAAR_MESSAGE_MC_LISTING_SENT {channel_id} {message_id}"
 msgstr "<a href=\"https://t.me/{channel_id}/{message_id}\">New listing</a>!"
 
-#: features/bazaar/core.py:209
+#: features/bazaar/core.py:210
 msgid "BAZAAR_BAZAAR_COMMAND_DESCRIPTION"
 msgstr "Post a listing"
 

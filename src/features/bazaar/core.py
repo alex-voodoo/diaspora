@@ -165,11 +165,12 @@ async def _handle_query_bazaar_confirm(update: Update, context: ContextTypes.DEF
     trans = i18n.trans(update.effective_user)
     await update.effective_message.edit_text(trans.gettext("BAZAAR_MESSAGE_DM_LISTING_SENT"))
 
-    chat = await context.bot.get_chat(settings.BAZAAR_CHANNEL_ID)
-    if chat.username is not None:
-        await bot.send(context, settings.MAIN_CHAT_ID,
-                       trans.gettext("BAZAAR_MESSAGE_MC_LISTING_SENT {channel_id} {message_id}").format(
-                           channel_id=chat.username, message_id=first_forwarded_message_id))
+    if settings.BAZAAR_NOTIFY_MAIN_CHAT:
+        chat = await context.bot.get_chat(settings.BAZAAR_CHANNEL_ID)
+        if chat.username is not None:
+            await bot.send(context, settings.MAIN_CHAT_ID,
+                           trans.gettext("BAZAAR_MESSAGE_MC_LISTING_SENT {channel_id} {message_id}").format(
+                               channel_id=chat.username, message_id=first_forwarded_message_id))
 
     del context.user_data[_COMMAND_BAZAAR]
 
