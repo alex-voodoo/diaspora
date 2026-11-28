@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  beta\n"
 "Report-Msgid-Bugs-To: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
-"POT-Creation-Date: 2026-11-27 23:25+0100\n"
+"POT-Creation-Date: 2026-11-28 12:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Alexander Dunaev <alexander.dunaev@gmail.com>\n"
 "Language: ru\n"
@@ -361,7 +361,7 @@ msgstr "Объявление опубликовано в канале @{channel_
 
 #: features/bazaar/core.py:174
 msgid "BAZAAR_MESSAGE_MC_LISTING_SENT {channel_id} {message_id}"
-msgstr "Барахолка: <a href=\"https://t.me/{channel_id}/{message_id}\">Новое объявление</a> 👀"
+msgstr "Барахолка: <a href=\"https://t.me/{channel_id}/{message_id}\">новое объявление</a> 👀"
 
 #: features/bazaar/core.py:212
 msgid "BAZAAR_BAZAAR_COMMAND_DESCRIPTION"
@@ -847,3 +847,4 @@ msgstr[2] ""
 #: features/services/state.py:376
 msgid "SERVICES_CATEGORY_LIST_TITLE"
 msgstr "Список категорий"
+
