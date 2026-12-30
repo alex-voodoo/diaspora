@@ -23,7 +23,7 @@ Self-hosted Telegram bot built to help administrators manage expat and emigrant 
 - **Glossary:** Explains local slang when used too frequently.
 - **Listings:** Accepts classifieds from members and posts them in a dedicated channel. 
 
-See <a href="features/README.md">README</a> in the `features` module for detailed information on other features.
+Check the [features documentation](src/features/README.md) for deeper technical details on individual modules.
 
 ## Installation
 
