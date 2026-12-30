@@ -29,21 +29,35 @@ Check the [features documentation](src/features/README.md) for deeper technical 
 
 Clone this repository.
 
-Follow the [official documentation](https://core.telegram.org/bots#how-do-i-create-a-bot) to register your bot with BotFather.
+Follow the [official documentation](https://core.telegram.org/bots#how-do-i-create-a-bot) to register your bot with BotFather. Get the API token ready for the next step.
 
-Now you have two options to run the bot: either direct mode or system service mode. The former is optimal to play with settings or to test your changes if you develop a new feature. The latter is best for production deployment.
+Choose one of three deployment options:
 
-### Direct mode
+### Docker (Recommended)
 
-The bot runs in direct mode if the `DIASPORA_SERVICE_MODE` environment variable is not set or not equal to "1".
+The bot runs in an isolated container without installing Python dependencies on the host.
 
-Create a virtual Python environment with Python version 3.12. (Older versions may work too but that is not tested.) Install `requirements.txt` in the virtual environment.
+1. Build the Docker image:
+   ```bash
+   docker build -t diaspora-bot .
+   ```
+2. Generate the initial configuration file (enter your API token when prompted):
+   ```bash
+   docker run -it --rm -v "\$(pwd)/src/conf:/app/src/conf:z" diaspora-bot python src/setup.py
+   ```
+3. Start the bot in the background:
+   ```bash
+   docker run -d --name diaspora-bot --restart unless-stopped \
+     -v "\$(pwd)/src/conf:/app/src/conf:z" \
+     -v "\$(pwd)/src/data:/app/src/data:z" \
+     diaspora-bot
+   ```
+4. View logs (needed during initial setup to find your admin `chat ID`):
+   ```bash
+   docker logs -f diaspora-bot
+   ```
 
-Run `python src/setup.py`. Enter the API token of your bot when asked.
-
-To start the bot, activate the Python virtual environment and run `python src/bot.py`. The command will run indefinitely. To stop the bot gracefully, press `Ctrl+C`.
-
-The bot sends log messages to the standard output. Bot's configuration is stored in `src/conf/settings.yaml`, and data files are put to `src/data/`.
+Configuration is stored in `./src/conf/settings.yaml`, and data files are persisted in `./src/data/`.
 
 ### Linux system service mode
 
@@ -53,7 +67,28 @@ You will need superuser privileges to proceed.
 
 Run `sudo make install` to install the systemd unit. You will be asked for the API token at this step. Use `systemctl` to control the service.
 
-Log messages are written to `/var/log/diaspora.log`. Bot's configuration is stored in `/usr/local/etc/diaspora/settings.yaml`, and data files are put to `/var/local/diaspora/`.
+Essential files can be found at the following locations:
+- **Logs:** `/var/log/diaspora.log`
+- **Configuration:** `/usr/local/etc/diaspora/settings.yaml`
+- **Data files:** `/var/local/diaspora/`
+
+### Direct mode (development and testing)
+
+The bot runs in direct mode if the `DIASPORA_SERVICE_MODE` environment variable is not set or not equal to "1".
+
+Create a virtual Python environment with Python version 3.12. (Older versions may work too but that is not tested.) Install `requirements.txt` in the virtual environment, then run the setup script to render the configuration file. You will be asked for the API token at the last step:
+   ```bash
+   python3.12 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   python src/setup.py
+   ```
+
+To start the bot, activate the Python virtual environment and run `python src/bot.py`. The command will run indefinitely. To stop the bot gracefully, press `Ctrl+C`.
+
+The bot sends log messages to the standard output. Configuration and data are kept in the subdirectories:
+- **Configuration:** `src/conf/settings.yaml`
+- **Data files:** `src/conf/settings.yaml`
 
 ## Configuration
 
@@ -75,13 +110,25 @@ Finally, complete the setup from the Telegram side.
 
 ### Further tuning
 
-To tune your bot, read and edit the configuration YAML file. Restart the bot after you have changed the settings.
+To tune your bot, read and edit the configuration YAML file. Restart the bot after you have changed the settings, according to your deployment mode:
+- **Docker:** Run `docker restart diaspora-bot`
+- **Linux system service:** Run `sudo systemctl restart diaspora`
+- **Direct mode:** Terminate the process by pressing Ctrl+C, then start it again
 
 ## Upgrades
 
-Pull the fresh code.
+Pull the fresh code (`git pull`), then update the configuration according to your deployment mode:
 
-If your bot is configured as a Linux service, run `sudo make install`, it will detect the running service and do a couple of extra things over the regular installation. First, it will stop the service. The existing database will be backed up, and after updating the program files it will start the service back. 
+- **Docker:** Rebuild and restart the container.
+  ```bash
+  docker build -t diaspora-bot .
+  docker stop diaspora-bot && docker rm diaspora-bot
+  docker run -d --name diaspora-bot --restart unless-stopped \
+    -v "\$(pwd)/src/conf:/app/src/conf:z" \
+    -v "\$(pwd)/src/data:/app/src/data:z" \
+    diaspora-bot
+  ```
+- **Linux system service:** Run `sudo make install`, it will stop the service, back up the database, update files, and then start the service back. 
 
 ## Troubleshooting and error handling
 
