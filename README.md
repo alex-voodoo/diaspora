@@ -22,7 +22,7 @@ Telegram bot built to help administrators manage expat and emigrant group chats.
 - **[Public community moderation](src/features/moderation/README.md):** Supports member-driven reporting, moderation, and automated restriction handling.
 - **Antispam:** Filters spam using customizable ML/keyword models.
 - **Glossary:** Explains local slang when used too frequently.
-- **Listings:** Accepts classifieds from members and posts them in a dedicated channel. 
+- **[Listings](src/features/bazaar/README.md):** Accepts classifieds from members and posts them in a dedicated channel. 
 
 Check the [features documentation](src/features/README.md) for deeper technical details on individual modules.
 
