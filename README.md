@@ -113,7 +113,7 @@ Finally, complete the setup from the Telegram side.
 To tune your bot, read and edit the configuration YAML file. Restart the bot after you have changed the settings, according to your deployment mode:
 - **Docker:** Run `docker restart diaspora-bot`
 - **Linux system service:** Run `sudo systemctl restart diaspora`
-- **Direct mode:** Terminate the process by pressing Ctrl+C, then start it again
+- **Direct mode:** Terminate the process by pressing `Ctrl+C`, then start it again
 
 ## Upgrades
 
