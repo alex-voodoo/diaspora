@@ -270,6 +270,9 @@ class Settings:
         # Working mode.
         self.SERVICE_MODE = os.getenv("DIASPORA_SERVICE_MODE") == "1"
 
+        # Unit tests mode.
+        self.UNIT_TESTS_MODE = os.getenv("DIASPORA_UNIT_TESTS_MODE") == "1"
+
         # Ensure that directories exist.
         for p in (self.conf_dir, self.data_dir):
             p.mkdir(parents=True, exist_ok=True)
@@ -279,6 +282,10 @@ class Settings:
         if not config_path.is_file():
             logging.warning(f"{config_path} does not exist (yet?), cannot load settings.")
             return
+        elif self.UNIT_TESTS_MODE:
+            logging.info("Launched to run unit tests, not loading settings.")
+            return
+
 
         logging.info(f"Loading settings from {config_path}")
         _user_settings = yaml.safe_load(open(config_path))

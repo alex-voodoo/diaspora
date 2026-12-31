@@ -27,4 +27,7 @@ jobs:
 
       - name: Run unit tests
         working-directory: src
+        env:
+          # Suppress warnings about missing configuration file
+          DIASPORA_UNIT_TESTS_MODE: "1"
         run: python -m unittest discover -p "*test.py"

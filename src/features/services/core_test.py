@@ -414,7 +414,7 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
 
             # When the limit is big enough for the entire directory, category selection should be shown only if the
             # SHOW_CATEGORIES_ALWAYS setting is True.
-            mock_settings.MAX_MESSAGE_LENGTH = 1000
+            mock_settings.MAX_MESSAGE_LENGTH = 2000
             mock_settings.SHOW_CATEGORIES_ALWAYS = False
 
             await render_service_directory()
