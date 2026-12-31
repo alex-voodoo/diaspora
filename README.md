@@ -43,13 +43,13 @@ The bot runs in an isolated container without installing Python dependencies on 
    ```
 2. Generate the initial configuration file (enter your API token when prompted):
    ```bash
-   docker run -it --rm -v "\$(pwd)/src/conf:/app/src/conf:z" diaspora-bot python src/setup.py
+   docker run -it --rm -v "$(pwd)/src/conf:/app/src/conf:z" diaspora-bot python src/setup.py
    ```
 3. Start the bot in the background:
    ```bash
    docker run -d --name diaspora-bot --restart unless-stopped \
-     -v "\$(pwd)/src/conf:/app/src/conf:z" \
-     -v "\$(pwd)/src/data:/app/src/data:z" \
+     -v "$(pwd)/src/conf:/app/src/conf:z" \
+     -v "$(pwd)/src/data:/app/src/data:z" \
      diaspora-bot
    ```
 4. View logs (needed during initial setup to find your admin `chat ID`):
@@ -88,7 +88,7 @@ To start the bot, activate the Python virtual environment and run `python src/bo
 
 The bot sends log messages to the standard output. Configuration and data are kept in the subdirectories:
 - **Configuration:** `src/conf/settings.yaml`
-- **Data files:** `src/conf/settings.yaml`
+- **Data files:** `src/data/`
 
 ## Configuration
 
@@ -124,8 +124,8 @@ Pull the fresh code (`git pull`), then update the configuration according to you
   docker build -t diaspora-bot .
   docker stop diaspora-bot && docker rm diaspora-bot
   docker run -d --name diaspora-bot --restart unless-stopped \
-    -v "\$(pwd)/src/conf:/app/src/conf:z" \
-    -v "\$(pwd)/src/data:/app/src/data:z" \
+    -v "$(pwd)/src/conf:/app/src/conf:z" \
+    -v "$(pwd)/src/data:/app/src/data:z" \
     diaspora-bot
   ```
 - **Linux system service:** Run `sudo make install`, it will stop the service, back up the database, update files, and then start the service back. 
