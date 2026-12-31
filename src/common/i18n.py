@@ -32,7 +32,8 @@ def trans(user: User):
     Respects the language-related settings.  Caches the translator and only loads another one if the language changes.
     """
 
-    if not settings.SPEAK_USER_LANGUAGE or user.language_code not in settings.SUPPORTED_LANGUAGES:
+    if (not settings.SPEAK_USER_LANGUAGE or not hasattr(user, "language_code")
+            or user.language_code not in settings.SUPPORTED_LANGUAGES):
         user_lang = settings.DEFAULT_LANGUAGE
     else:
         user_lang = user.language_code

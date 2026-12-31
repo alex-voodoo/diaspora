@@ -1,11 +1,12 @@
-# Diaspora: User Directory Bot
+# Diaspora
 
 ![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?logo=telegram&logoColor=white)
 ![License](https://img.shields.io/github/license/alex-voodoo/diaspora)
 ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
 ![Last Commit](https://img.shields.io/github/last-commit/alex-voodoo/diaspora)
+![Tests](https://github.com/alex-voodoo/diaspora/actions/workflows/tests.yml/badge.svg)
 
-Self-hosted Telegram bot built to help administrators manage expat and emigrant group chats.
+Telegram bot built to help administrators manage expat and emigrant group chats.
 
 ## Table of Contents
 - [Features](#features)
