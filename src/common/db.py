@@ -38,7 +38,7 @@ def _apply_migrations() -> None:
               "PRIMARY KEY(\"name\")"
               ")")
 
-    migration_filenames = sorted(filename for filename in os.listdir(migrations_directory) if filename.endswith(".txt"))
+    migration_filenames = sorted(path.name for path in migrations_directory.glob("*.txt"))
     for migration_filename in migration_filenames:
         skip = False
         for _ in c.execute("SELECT name FROM migrations WHERE name=?", (migration_filename,)):
