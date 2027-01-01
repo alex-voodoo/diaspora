@@ -28,6 +28,7 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
 
     def tearDown(self):
         load_test_categories(0)
+        load_test_providers([])
 
     def _create_chat_user_context(self, user_id=None, username=None) -> tuple[Chat, User, CallbackContext]:
         """Create a set of objects needed in many test cases"""
@@ -87,7 +88,7 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
 
         request_next_data_field.reset_mock()
 
-        update = self._create_update_with_message(chat, "world")
+        update = self._create_update_with_message(chat, "  world  ")
 
         context.user_data["current"] = current_text
 
@@ -99,10 +100,38 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
                                                                     next_data_field_update_text,
                                                                     request_next_data_field)
             self.assertEqual(result, next_stage_id)
+            self.assertEqual(context.user_data[current_data_field_key], "world")
 
             mock_reply.assert_not_called()
             request_next_data_field.assert_called_once_with(update, context, next_limit, next_data_field_key,
-                                                            next_data_field_insert_text, next_data_field_update_text)
+                                                            next_data_field_insert_text,
+                                                            next_data_field_update_text)
+
+        # A value whose length is exactly at the limit is accepted.
+        request_next_data_field.reset_mock()
+        update = self._create_update_with_message(chat, "0123456789")
+        with patch("features.services.core.reply") as mock_reply:
+            result = await core._verify_limit_then_retry_or_proceed(
+                update, context, current_stage_id, current_limit, current_data_field_key, next_stage_id, next_limit,
+                next_data_field_key, next_data_field_insert_text, next_data_field_update_text,
+                request_next_data_field)
+            self.assertEqual(result, next_stage_id)
+            self.assertEqual(context.user_data[current_data_field_key], "0123456789")
+            mock_reply.assert_not_called()
+            request_next_data_field.assert_called_once()
+
+        # A non-positive limit disables the check.
+        request_next_data_field.reset_mock()
+        update = self._create_update_with_message(chat, new_current_text_long)
+        with patch("features.services.core.reply") as mock_reply:
+            result = await core._verify_limit_then_retry_or_proceed(
+                update, context, current_stage_id, 0, current_data_field_key, next_stage_id, next_limit,
+                next_data_field_key, next_data_field_insert_text, next_data_field_update_text,
+                request_next_data_field)
+            self.assertEqual(result, next_stage_id)
+            self.assertEqual(context.user_data[current_data_field_key], new_current_text_long)
+            mock_reply.assert_not_called()
+            request_next_data_field.assert_called_once()
 
     async def test__request_next_data_field(self):
         trans = i18n.default()
@@ -144,6 +173,14 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
                 expected_reply.append(render.data_field_limit(trans, next_limit))
 
             mock_reply.assert_called_once_with(update, "\n".join(expected_reply))
+
+        # No limit line should be appended when the limit is zero.
+        with patch("features.services.core.reply") as mock_reply:
+            await core._request_next_data_field(update, context, 0, next_data_field_key,
+                                                next_data_field_insert_text, next_data_field_update_text)
+
+            mock_reply.assert_called_once_with(update, next_data_field_update_text.format(
+                title=category_title, current_value=current_next_text))
 
     @patch("features.services.core.reply")
     async def test_show_main_status(self, mock_reply):
@@ -247,6 +284,7 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
                                 username=data["tg_username"]), keyboards.approve_service_change(data)) for a in
                  mock_settings.ADMINISTRATORS]
         mock_send.assert_has_calls(calls, True)
+        self.assertEqual(mock_send.call_count, len(calls))
 
     async def test__who_request_category(self):
         trans = i18n.default()
@@ -301,7 +339,7 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
         context.user_data["who_request_category"] = {}
 
         with self.assertRaises(RuntimeError):
-            await core._who_received_category(update, context), ConversationHandler.END
+            await core._who_received_category(update, context)
 
         load_test_categories(2)
         load_test_providers([1, 2])
@@ -615,6 +653,8 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
                                                                  mock_provider_create, mock_provider_delete,
                                                                  mock_standard_keyboard):
         trans = i18n.default()
+        expected_keyboard = "standard-keyboard"
+        mock_standard_keyboard.return_value = expected_keyboard
 
         chat, user, context = self._create_chat_user_context(username="username")
         update = self._create_update_with_query(chat, user, const.RESPONSE_NO)
@@ -631,7 +671,7 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
                              ConversationHandler.END)
 
             mock_reply.assert_called_once_with(update, render.enroll_declined_illegal_service(trans),
-                                               keyboards.standard(user))
+                                               expected_keyboard)
             mock_reply.reset_mock()
 
             mock_moderate_new_data.assert_not_called()
@@ -641,7 +681,7 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
             mock_service_delete.assert_called_once_with(user.id, category_id)
             mock_service_delete.reset_mock()
 
-            mock_standard_keyboard.assert_called()
+            mock_standard_keyboard.assert_called_with(user)
             mock_standard_keyboard.reset_mock()
 
             mock_provider_create.assert_not_called()
@@ -660,7 +700,7 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
                              ConversationHandler.END)
 
             mock_reply.assert_called_once_with(update, render.enroll_declined_illegal_service(trans),
-                                               keyboards.standard(user))
+                                               expected_keyboard)
             mock_reply.reset_mock()
 
             mock_moderate_new_data.assert_not_called()
@@ -670,7 +710,7 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
             mock_service_delete.assert_called_once_with(user.id, category_id)
             mock_service_delete.reset_mock()
 
-            mock_standard_keyboard.assert_called()
+            mock_standard_keyboard.assert_called_with(user)
             mock_standard_keyboard.reset_mock()
 
             mock_provider_create.assert_not_called()
@@ -705,7 +745,7 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
                 else:
                     text = render.enroll_completed_pre_moderation(trans)
 
-                mock_reply.assert_called_once_with(update, text, keyboards.standard(user))
+                mock_reply.assert_called_once_with(update, text, expected_keyboard)
                 mock_reply.reset_mock()
 
                 if moderation_enabled:
@@ -715,8 +755,7 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
                 else:
                     mock_moderate_new_data.assert_not_called()
 
-                mock_provider_create.assert_called_once()
-                # user.id, user.username, test_next_ping(user.id)
+                mock_provider_create.assert_called_once_with(user.id, user.username)
                 mock_provider_create.reset_mock()
 
                 mock_provider_delete.assert_not_called()
@@ -728,7 +767,7 @@ class TestCore(unittest.IsolatedAsyncioTestCase):
 
                 mock_service_delete.assert_not_called()
 
-                mock_standard_keyboard.assert_called()
+                mock_standard_keyboard.assert_called_with(user)
                 mock_standard_keyboard.reset_mock()
 
                 self.assertFalse(context.user_data)
